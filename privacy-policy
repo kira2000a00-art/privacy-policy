@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Privacy Policy — Plague-Strike Zombie</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f1115;color:#e6e8ec;margin:0;padding:20px;line-height:1.6}
+.box{max-width:680px;margin:24px auto;background:#181b22;padding:28px;border-radius:12px;border:1px solid #2a2f3a}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.date{font-size:13px;color:#8b92a0}
+.lbtn{background:#0f1115;color:#c2c7d0;border:1px solid #2a2f3a;padding:6px 12px;border-radius:6px;font-size:13px;cursor:pointer;margin-left:6px}
+.lbtn.act{background:#e53935;color:#fff;border-color:#e53935;font-weight:600}
+h1{margin-top:0;font-size:24px;color:#fff}
+h2{font-size:18px;margin-top:24px;color:#fff}
+p,li{color:#c2c7d0;font-size:15px}
+a{color:#ff6b6b;text-decoration:none}
+a:hover{text-decoration:underline}
+.mail{font-family:monospace;color:#fff;background:#0f1115;padding:2px 6px;border-radius:4px;border:1px solid #2a2f3a;user-select:all}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="date" id="t0"></span>
+    <div>
+      <button class="lbtn" id="b-en" onclick="setL('en')">EN</button>
+      <button class="lbtn" id="b-ru" onclick="setL('ru')">RU</button>
+    </div>
+  </div>
+  <h1 id="t1"></h1><p id="t2"></p>
+  <h2 id="t3"></h2><ul><li id="t4"></li><li id="t5"></li><li id="t6"></li></ul>
+  <h2 id="t7"></h2><ul><li id="t8"></li><li id="t9"></li></ul>
+  <h2 id="t10"></h2><p id="t11"></p>
+  <h2 id="t12"></h2><p><span id="t13"></span> <a href="#" target="_blank" id="t14"></a>.</p>
+  <h2 id="t15"></h2><p id="t16"></p>
+  <h2 id="t17"></h2><p><span id="t18"></span> <span class="mail" id="em"></span></p>
+</div>
+<script>
+const G="Plague-Strike Zombie",em="kira2000a00@"+"gmail"+".com";
+const delUrl="https://"+"kira2000a00-art.github"+".io/delete-account/";
+document.getElementById("em").textContent=em;
+document.getElementById("t14").href=delUrl;
+const T={
+en:["Last updated: December 2026","Privacy Policy",`This Privacy Policy explains how ${G} collects, uses, and protects your information when you play our game.`,"1. Information We Collect","Account identifiers: in-game nickname, account ID, and platform IDs (such as SteamID, Google Play Games, or Apple Game Center).","Gameplay data: match statistics, progression, inventory, and leaderboard records.","Technical data: device model, OS version, IP address, and crash/diagnostic logs.","2. How We Use Information","To provide multiplayer matchmaking, save game progress, and prevent cheating or abuse.","To fix bugs, optimize performance, and improve gameplay stability.","3. Third-Party Services","We may use trusted platform and backend services (such as Steamworks, Epic Online Services, Google Play Services, or Apple services) to operate online features. These providers process data under their own privacy policies.","4. Data Retention & Account Deletion","We retain your data only as long as your account is active. You can request permanent deletion of your account and data at any time via our","Account Deletion Page","5. Children's Privacy",`${G} is not intended for children under 13 (or the minimum age required in your country). We do not knowingly collect personal data from children.`,"6. Contact Us","If you have any questions about this Privacy Policy, contact us at:"],
+ru:["Обновлено: декабрь 2026","Политика конфиденциальности",`Настоящая Политика конфиденциальности объясняет, как игра ${G} собирает, использует и защищает ваши данные.`,"1. Какие данные мы собираем","Идентификаторы аккаунта: игровой никнейм, ID профиля и идентификаторы платформ (SteamID, Google Play Games или Apple Game Center).","Игровые данные: статистика матчей, прогресс, внутриигровой инвентарь и таблицы лидеров.","Технические данные: модель устройства, версия ОС, IP-адрес, а также журналы сбоев и диагностики.","2. Как мы используем данные","Для работы мультиплеера, сохранения игрового прогресса, защиты от читов и нарушений.","Для исправления ошибок, оптимизации производительности и стабильности серверов.","3. Сторонние сервисы","Для работы сетевых функций мы можем использовать сервисы платформ (Steamworks, Epic Online Services, Google Play Services, Apple). Они обрабатывают данные согласно собственным политикам конфиденциальности.","4. Хранение и удаление данных","Мы храним данные, пока ваш аккаунт активен. Вы можете в любой момент запросить полное удаление аккаунта и данных на нашей","Странице удаления аккаунта","5. Конфиденциальность детей",`Игра ${G} не предназначена для детей младше 13 лет (или минимального возраста, установленного в вашей стране). Мы не собираем личные данные детей намеренно.`,"6. Контакты","По всем вопросам, связанным с Политикой конфиденциальности, пишите нам:"]
+};
+function setL(l){
+const v=T[l]||T.en;
+document.documentElement.lang=l;
+document.title=v[1]+" — "+G;
+for(let i=0;i<=18;i++)document.getElementById("t"+i).textContent=v[i];
+document.getElementById("b-en").className="lbtn"+(l==="en"?" act":"");
+document.getElementById("b-ru").className="lbtn"+(l==="ru"?" act":"");
+}
+setL((navigator.language||"").startsWith("ru")?"ru":"en");
+</script>
+</body>
+</html>
