@@ -5,107 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Privacy Portal — Plague-Strike Zombie</title>
 <style>
-*{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#e6f2ed;color:#1e293b;margin:0;line-height:1.6}
-.sec-mint{background:#e6f2ed;padding:24px 20px 36px}
-.sec-white{background:#fff;padding:32px 20px 40px;border-radius:28px 28px 0 0}
-.wrap{max-width:580px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.brand{font-weight:800;font-size:15px;color:#217a62}
-.lbtn{background:#fff;color:#475569;border:1px solid #cbd5e1;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;margin-left:4px}
-.lbtn.act{background:#2a8c72;color:#fff;border-color:#2a8c72}
-h1,h2{color:#217a62;text-align:center;margin:0 0 12px;font-weight:800}
-h1{font-size:24px}h2{font-size:20px}
-.lead{text-align:center;color:#475569;font-size:14px;margin:0 0 22px}
-details{background:#fff;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,23,42,.06)}
-summary{padding:16px 18px;font-weight:700;font-size:14px;color:#1e293b;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"⌄";width:22px;height:22px;border-radius:50%;background:#2a8c72;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-details[open] summary::after{content:"⌃"}
-details p,details ul{margin:0;padding:0 18px 16px;color:#475569;font-size:14px}
-details ul{padding-left:34px}
-.pill{display:block;width:fit-content;margin:20px auto 0;background:#2a8c72;color:#fff;text-decoration:none;padding:11px 24px;border-radius:99px;font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(42,140,114,.25)}
-.pill:hover{background:#217a62}
-.char-box{text-align:center;margin:24px 0}
-.char-box h3{color:#217a62;font-size:17px;margin:0 0 10px;font-weight:800}
-.char-box img{height:220px;object-fit:contain;mix-blend-mode:multiply;display:block;margin:0 auto}
-.info-blk h3{color:#217a62;font-size:17px;margin:20px 0 6px}
-.info-blk p{margin:0 0 8px;font-size:14px;color:#475569}
-.contact-card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 24px rgba(15,23,42,.07);margin:16px 0 22px;text-align:center}
-.mail{display:inline-block;margin-top:8px;font-family:monospace;font-weight:700;color:#217a62;background:#e6f2ed;padding:6px 14px;border-radius:99px;user-select:all}
+*{box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#e6f2ed;color:#1e293b;margin:0;line-height:1.5}.sm{background:#e6f2ed;padding:20px 16px 30px}.sw{background:#fff;padding:24px 16px 32px;border-radius:24px 24px 0 0}.w{max-width:580px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.br{font-weight:800;font-size:15px;color:#217a62}select{background:#fff;color:#1e293b;border:1px solid #cbd5e1;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}h1,h2{color:#217a62;text-align:center;margin:0 0 10px;font-weight:800}h1{font-size:22px}h2{font-size:18px}.ld{text-align:center;color:#475569;font-size:14px;margin:0 0 18px}details{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 3px 12px rgba(15,23,42,.06)}summary{padding:14px 16px;font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary::after{content:"⌄";width:20px;height:20px;border-radius:50%;background:#2a8c72;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}details[open] summary::after{content:"⌃"}details p,details ul{margin:0;padding:0 16px 14px;color:#475569;font-size:14px}.pl{display:block;width:fit-content;margin:16px auto 0;background:#2a8c72;color:#fff;text-decoration:none;padding:10px 20px;border-radius:99px;font-size:14px;font-weight:700}.cb{text-align:center;margin:20px 0}.cb img{height:200px;object-fit:contain;mix-blend-mode:multiply;display:block;margin:0 auto}.cc{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(15,23,42,.06);margin:14px 0;text-align:center}.ml{display:inline-block;margin-top:6px;font-family:monospace;font-weight:700;color:#217a62;background:#e6f2ed;padding:5px 12px;border-radius:99px;user-select:all}
 </style>
 </head>
 <body>
-<div class="sec-mint">
-  <div class="wrap">
-    <div class="top">
-      <span class="brand">PLAGUE-STRIKE ZOMBIE</span>
-      <div><button class="lbtn" id="be" onclick="setL('en')">EN</button><button class="lbtn" id="br" onclick="setL('ru')">RU</button></div>
-    </div>
-    <h1 id="t0"></h1>
-    <p class="lead" id="t1"></p>
-    <details open><summary id="t2"></summary><ul><li id="t3"></li><li id="t4"></li><li id="t5"></li></ul></details>
-    <details><summary id="t6"></summary><p id="t7"></p></details>
-    <details><summary id="t8"></summary><p id="t9"></p></details>
-    <details><summary id="t10"></summary><p id="t11"></p></details>
-    <a class="pill" id="dl1" href="#" target="_blank"></a>
-  </div>
-</div>
-
-<div class="sec-white">
-  <div class="wrap">
-    <h2 id="t12"></h2>
-    <p class="lead" id="t13"></p>
-    <div class="char-box">
-      <h3 id="t14"></h3>
-      <img src="IMG_5559.jpeg" alt="">
-      <a class="pill" href="#kids-info" id="t15"></a>
-    </div>
-    <div class="char-box">
-      <h3 id="t16"></h3>
-      <img src="IMG_5560.jpeg" alt="">
-      <a class="pill" href="#kids-info" id="t17"></a>
-    </div>
-    <div class="info-blk" id="kids-info">
-      <h3 id="t18"></h3>
-      <p id="t19"></p>
-      <h3 id="t20"></h3>
-      <p id="t21"></p>
-    </div>
-  </div>
-</div>
-
-<div class="sec-mint">
-  <div class="wrap">
-    <h2 id="t22"></h2>
-    <p class="lead" id="t23"></p>
-    <div class="contact-card">
-      <p style="margin:0;font-size:14px;color:#475569" id="t24"></p>
-      <span class="mail" id="em"></span>
-    </div>
-    <details><summary id="t25"></summary><p id="t26"></p></details>
-    <details><summary id="t27"></summary><p id="t28"></p></details>
-    <details><summary id="t29"></summary><p id="t30"></p></details>
-  </div>
-</div>
-
+<div class="sm"><div class="w">
+  <div class="top"><span class="br">PLAGUE-STRIKE ZOMBIE</span><select id="ls"></select></div>
+  <h1 id="t0"></h1><p class="ld" id="t1"></p>
+  <details open><summary id="t2"></summary><ul><li id="t3"></li><li id="t4"></li><li id="t5"></li></ul></details>
+  <details><summary id="t6"></summary><p id="t7"></p></details>
+  <details><summary id="t8"></summary><p id="t9"></p></details>
+  <details><summary id="t10"></summary><p id="t11"></p></details>
+  <a class="pl" id="dl" href="#" target="_blank"></a>
+</div></div>
+<div class="sw"><div class="w">
+  <h2 id="t12"></h2><p class="ld" id="t13"></p>
+  <div class="cb"><h3 id="t14"></h3><img src="IMG_5559.jpeg" alt=""><a class="pl" href="#kd" id="t15"></a></div>
+  <div class="cb"><h3 id="t16"></h3><img src="IMG_5560.jpeg" alt=""><a class="pl" href="#kd" id="t17"></a></div>
+  <div id="kd"><h3 id="t18"></h3><p id="t19"></p><h3 id="t20"></h3><p id="t21"></p></div>
+</div></div>
+<div class="sm"><div class="w">
+  <h2 id="t22"></h2><p class="ld" id="t23"></p>
+  <div class="cc"><p id="t24"></p><span class="ml" id="em"></span></div>
+  <details><summary id="t25"></summary><p id="t26"></p></details>
+  <details><summary id="t27"></summary><p id="t28"></p></details>
+  <details><summary id="t29"></summary><p id="t30"></p></details>
+</div></div>
 <script>
-const G="Plague-Strike Zombie",em="kira2000a00@"+"gmail"+".com";
-const delUrl="https://"+"kira2000a00-art.github"+".io/delete-account/";
-document.getElementById("em").textContent=em;
-document.getElementById("dl1").href=delUrl;
+const em="kira2000a00@"+"gmail"+".com",u="https://"+"kira2000a00-art.github"+".io/delete-account/";
+document.getElementById("em").textContent=em;document.getElementById("dl").href=u;
 const T={
-en:["Privacy Portal • Dec 2026","Here you can find out how we handle your data, keep it safe, and manage your player rights.","How We Handle Your Personal Information","Account identifiers: nickname, account ID, SteamID, Google Play Games, or Apple Game Center.","Gameplay records: match statistics, progression, rank, and inventory.","Technical diagnostics: device model, OS version, IP address, and crash reports.","Who We Share Your Personal Information With","We use trusted platform services (Steamworks, Epic Online Services, Google Play, Apple) strictly for matchmaking, login, anti-cheat, and stability.","How We Keep Your Personal Information Safe","All connections are encrypted and data is stored only as long as your account remains active.","Your Rights and How to Use Them","You can access, update, or permanently delete your account and personal data at any time.","If you are a Parent or a Guardian, this is the right place to be!","Here you can find clear information on how we protect younger players and handle privacy.","Children's Privacy Policy","Read It Here","Information for Parents and Guardians","Read It Here","Children & Age Policy","Plague-Strike Zombie is not intended for children under 13 (or the minimum digital consent age in your country). We do not knowingly collect data from children.","Data Controller","Plague-Strike Zombie Development Team. Updated December 2026.","Contact Us","Got questions or need assistance with your data? Reach out to us anytime!","If you are a user wishing to submit a data or deletion request, contact support directly:","Right to Access","You may request a copy of the account data linked to your profile via support email.","Right to Deletion","You can permanently erase your profile and game records using our Account Deletion Portal.","Right to Change","You can update your nickname and linked platform settings directly inside the game."],
-ru:["Портал конфиденциальности • Дек 2026","Здесь вы можете узнать, как мы обрабатываем ваши данные, защищаем их и обеспечиваем права игроков.","Как мы обрабатываем личную информацию","Идентификаторы аккаунта: никнейм, ID профиля, SteamID, Google Play Games или Apple Game Center.","Игровые данные: статистика матчей, прогресс, ранг и инвентарь.","Технические данные: модель устройства, версия ОС, IP-адрес и отчёты о сбоях.","С кем мы делимся информацией","Мы используем сервисы платформ (Steamworks, Epic Online Services, Google Play, Apple) исключительно для мультиплеера, входа, античита и стабильности.","Как мы защищаем ваши данные","Все соединения шифруются, а данные хранятся только пока ваш аккаунт остаётся активным.","Ваши права и как ими воспользоваться","Вы можете в любой момент запросить доступ или полное удаление аккаунта и личных данных.","Если вы родитель или опекун — вы попали по адресу!","Здесь собрана понятная информация о том, как мы защищаем юных игроков и соблюдаем конфиденциальность.","Политика конфиденциальности для детей","Читать здесь","Информация для родителей и опекунов","Читать здесь","Возрастные ограничения и дети","Игра Plague-Strike Zombie не предназначена для детей младше 13 лет (или минимального возраста в вашей стране). Мы не собираем данные детей намеренно.","Оператор данных","Команда разработки Plague-Strike Zombie. Обновлено в декабре 2026 года.","Связаться с нами","Есть вопросы или нужна помощь с вашими данными? Напишите нам в любое время!","Если вы хотите отправить запрос на удаление или проверку данных, напишите на почту поддержки:","Право на доступ","Вы можете запросить копию данных, привязанных к вашему профилю, через почту поддержки.","Право на удаление","Вы можете навсегда удалить свой профиль и игровые записи через наш Портал удаления аккаунта.","Право на изменение","Вы можете изменить игровой никнейм и привязки платформ в настройках самой игры."]
+en:["English","Delete Account","Privacy Portal • Dec 2026","How we handle your data and protect your rights.","Personal Information","Account IDs: nickname, ID, SteamID, Google Play, Apple ID.","Gameplay: stats, progress, rank, inventory.","Technical: device model, OS, IP, crash logs.","Sharing Info","We use Steamworks, EOS, Google Play, and Apple for matchmaking, login, and anti-cheat.","Data Security","Connections are encrypted; data is kept while your account is active.","Your Rights","Access, update, or delete your account and data anytime.","Parent or Guardian?","How we protect younger players.","Children's Policy","Read Here","For Parents","Read Here","Age Policy","Not intended for children under 13 (or local digital consent age). We do not knowingly collect children's data.","Controller","Plague-Strike Zombie Dev Team. Dec 2026.","Contact Us","Need help with your data? Reach out!","Email support for data requests:","Access","Request a copy of your data via email.","Deletion","Erase your profile via Account Deletion Portal.","Change","Update nickname and links in game settings."],
+ru:["Русский","Удалить аккаунт","Портал конфиденциальности • Дек 2026","Как мы обрабатываем и защищаем ваши данные.","Личная информация","Идентификаторы: ник, ID, SteamID, Google Play, Apple ID.","Игровые: статистика, прогресс, ранг, инвентарь.","Технические: модель устройства, ОС, IP, логи сбоев.","Передача данных","Используем Steamworks, EOS, Google Play и Apple для входа, мультиплеера и античита.","Безопасность","Соединения шифруются, данные хранятся пока аккаунт активен.","Ваши права","Доступ, изменение или полное удаление данных в любое время.","Вы родитель?","Защита юных игроков и приватность.","Для детей","Читать","Родителям","Читать","Возраст","Игра не для детей младше 13 лет (или местного порога). Данные детей не собираются.","Оператор","Команда Plague-Strike Zombie. Дек 2026.","Контакты","Есть вопросы по данным? Напишите нам!","Почта поддержки:","Доступ","Запросите копию данных по почте.","Удаление","Сотрите профиль через Портал удаления.","Изменение","Смените ник и привязки в настройках игры."],
+uk:["Українська","Видалити акаунт","Портал конфіденційності • Груд 2026","Як ми обробляємо та захищаємо ваші дані.","Особиста інформація","Ідентифікатори: нік, ID, SteamID, Google Play, Apple ID.","Ігрові: статистика, прогрес, ранг, інвентар.","Технічні: пристрій, ОС, IP, звіти про збої.","Передача даних","Використовуємо Steamworks, EOS, Google Play та Apple для входу, гри й античіту.","Безпека","З'єднання шифруються, дані зберігаються доки акаунт активний.","Ваші права","Доступ, зміна або повне видалення даних будь-коли.","Ви батько/мати?","Захист юних гравців та приватність.","Для дітей","Читати","Батькам","Читати","Вік","Не для дітей до 13 років (або місцевого порогу). Дані дітей не збираються.","Оператор","Команда Plague-Strike Zombie. Груд 2026.","Контакти","Є питання щодо даних? Напишіть нам!","Пошта підтримки:","Доступ","Запросіть копію даних поштою.","Видалення","Зітріть профіль через Портал видалення.","Зміна","Змініть нік та прив'язки в налаштуваннях."],
+de:["Deutsch","Konto löschen","Datenschutz-Portal • Dez 2026","Wie wir Ihre Daten verarbeiten und schützen.","Personenbezogene Daten","Kennungen: Name, ID, SteamID, Google Play, Apple ID.","Spieldaten: Statistik, Fortschritt, Rang, Inventar.","Technisch: Gerät, OS, IP, Absturzberichte.","Weitergabe","Steamworks, EOS, Google Play und Apple für Login, Matchmaking und Anti-Cheat.","Sicherheit","Verschlüsselte Verbindung; Speicherung nur bei aktivem Konto.","Ihre Rechte","Jederzeit Auskunft, Änderung oder Löschung verlangen.","Eltern?","Schutz jüngerer Spieler.","Für Kinder","Lesen","Für Eltern","Lesen","Alter","Nicht für Kinder unter 13 Jahren. Keine wissentliche Datenerhebung von Kindern.","Verantwortlicher","Plague-Strike Zombie Team. Dez 2026.","Kontakt","Fragen zu Ihren Daten? Schreiben Sie uns!","Support-E-Mail:","Auskunft","Datenkopie per E-Mail anfordern.","Löschung","Profil über das Löschungs-Portal entfernen.","Änderung","Name und Verknüpfungen im Spiel ändern."],
+zh:["中文","删除账号","隐私门户 • 2026年12月","了解我们如何处理和保护您的数据。","个人信息","账号标识：昵称、ID、SteamID、Google Play、Apple ID。","游戏数据：战绩、进度、段位、库存。","技术数据：设备型号、系统、IP、崩溃日志。","信息共享","仅使用 Steamworks、EOS、Google Play、Apple 用于登录、联机与反作弊。","数据安全","全程加密传输，仅在账号活跃期间保留数据。","您的权利","随时申请访问、修改或永久删除账号与数据。","家长须知","我们如何保护未成年玩家。","儿童政策","点击阅读","家长指南","点击阅读","年龄限制","不面向13岁以下儿童，不故意收集儿童数据。","控制者","Plague-Strike Zombie 团队。2026年12月。","联系我们","有数据相关问题？随时联系我们！","客服邮箱：","访问权","通过邮件申请数据副本。","删除权","通过账号删除中心清除资料。","修改权","在游戏设置中修改昵称与绑定。"],
+ar:["العربية","حذف الحساب","بوابة الخصوصية • ديسمبر 2026","كيف نعالج بياناتك ونحميها.","المعلومات الشخصية","المعرفات: الاسم، المعرف، SteamID، Google Play، Apple ID.","بيانات اللعب: الإحصائيات، التقدم، التصنيف، المخزون.","البيانات الفنية: الجهاز، النظام، IP، تقارير الأعطال.","مشاركة المعلومات","نستخدم Steamworks وEOS وGoogle Play وApple للدخول واللعب ومكافحة الغش.","الأمان","الاتصالات مشفرة وتُحفظ البيانات ما دام الحساب نشطًا.","حقوقك","الوصول إلى بياناتك أو تعديلها أو حذفها نهائيًا في أي وقت.","ولي أمر؟","كيف نحمي اللاعبين الصغار.","سياسة الأطفال","اقرأ هنا","للآباء","اقرأ هنا","العمر","اللعبة غير مخصصة لمن هم دون 13 عامًا. لا نجمع بيانات الأطفال عن قصد.","المسؤول","فريق Plague-Strike Zombie. ديسمبر 2026.","اتصل بنا","لديك أسئلة حول بياناتك؟ تواصل معنا!","بريد الدعم:","الوصول","اطلب نسخة من بياناتك عبر البريد.","الحذف","امسح ملفك عبر بوابة حذف الحساب.","التغيير","عدّل اسمك والمنصات داخل اللعبة."]
 };
-function setL(l){
-const d=T[l]||T.en;document.documentElement.lang=l;
-for(let i=0;i<=30;i++)document.getElementById("t"+i).textContent=d[i];
-document.getElementById("dl1").textContent=l==="ru"?"Перейти к удалению аккаунта":"Open Account Deletion Portal";
-document.getElementById("be").className="lbtn"+(l==="en"?" act":"");
-document.getElementById("br").className="lbtn"+(l==="ru"?" act":"");
+const ls=document.getElementById("ls");
+Object.keys(T).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=T[k][0];ls.appendChild(o)});
+function setL(c){
+const k=T[c]?c:"en",d=T[k];ls.value=k;document.documentElement.lang=k;document.documentElement.dir=k==="ar"?"rtl":"ltr";
+document.getElementById("dl").textContent=d[1];
+for(let i=0;i<=30;i++)document.getElementById("t"+i).textContent=d[i+2];
 }
-setL((navigator.language||"").startsWith("ru")?"ru":"en");
+const nl=(navigator.language||"en").toLowerCase(),p=nl.split("-")[0];
+setL(T[nl]?nl:(T[p]?p:"en"));ls.onchange=()=>setL(ls.value);
 </script>
 </body>
 </html>
