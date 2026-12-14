@@ -49,7 +49,7 @@
       radio.checked = radio.value === initial || radio.id === "lang-" + initial;
       radio.addEventListener("change", function () {
         if (!radio.checked) return;
-        var code = radio.value || radio.id.replace(/^lang-/, "");
+        var code = radio.id.indexOf("lang-") === 0 ? radio.id.replace(/^lang-/, "") : radio.value;
         if (allowed.indexOf(code) === -1) return;
         save(code);
         if (typeof onChange === "function") onChange(code);
