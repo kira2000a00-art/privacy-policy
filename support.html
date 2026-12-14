@@ -22,26 +22,28 @@ p{margin:8px 0}
 .langs a{display:inline-block;padding:7px 12px;border:1px solid var(--border);border-radius:24px;color:var(--text);text-decoration:none;font-weight:bold;font-size:14px}
 .langs a:hover,.langs a:focus{border-color:var(--green);outline-color:var(--green)}
 a{color:var(--green);overflow-wrap:anywhere}
-.email{display:inline-block;font-size:19px;font-weight:bold;margin:8px 0}
+.panel{display:none}.panel.active{display:block}.language-label{display:block;margin-top:16px;font-size:13px;font-weight:700}.language-select{margin-top:6px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font-size:15px;min-width:180px}.email{display:inline-block;font-size:19px;font-weight:bold;margin:8px 0}
 ul{padding-left:22px}
 li{margin:6px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:14px}
 @media(max-width:600px){main{margin:12px auto}.panel,header{padding:19px}h1{font-size:27px}}
 </style>
+<script src="https://kira2000a00-art.github.io/privacy-policy/assets/language.js"></script>
 </head>
 <body>
 <main>
 <header>
 <div class="brand">PLAGUE-STRIKE ZOMBIE</div>
-<h1>Support / Поддержка / Підтримка</h1>
-<p class="muted">Official support contact for Plague-Strike Zombie.</p>
-<div class="notice"><strong>Pre-release notice:</strong> The game and its online support systems are still in preparation. This page currently provides an email contact; it does not represent a live ticketing system or guarantee a response time.</div>
-<nav class="langs" aria-label="Language versions">
-<a href="#en">English</a><a href="#ru">Русский</a><a href="#uk">Українська</a><a href="#de">Deutsch</a><a href="#zh">中文</a><a href="#ar">العربية</a>
-</nav>
+<h1 id="support-title">Support</h1>
+<p class="muted" id="support-subtitle">Official support contact for Plague-Strike Zombie.</p>
+<div class="notice"><strong id="notice-title">Pre-release notice:</strong> <span id="notice-text">The game and its online support systems are still in preparation. This page currently provides an email contact; it does not represent a live ticketing system or guarantee a response time.</span></div>
+<label class="language-label" for="language">Language / Язык / Мова</label>
+<select id="language" class="language-select" aria-label="Language">
+<option value="en">English</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="ar">العربية</option>
+</select>
 </header>
 
-<section class="panel" id="en" lang="en">
+<section class="panel active" id="en" lang="en">
 <h2>Contact support</h2>
 <p>For questions about Plague-Strike Zombie, account-related requests, privacy matters or reports about the game, contact:</p>
 <a class="email" href="mailto:kira2000a00@gmail.com">kira2000a00@gmail.com</a>
@@ -149,7 +151,30 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:14px}
 <p>لا ترسل كلمة المرور أو رموز التحقق لمرة واحدة أو رموز الاسترداد أو بيانات البطاقة المصرفية الكاملة عبر البريد الإلكتروني. لا يحتاج فريق الدعم إلى كلمة مرورك.</p>
 </section>
 
-<footer>Plague-Strike Zombie · Support contact · Pre-release</footer>
+<footer id="support-footer">Plague-Strike Zombie · Support contact · Pre-release</footer>
 </main>
+
+<script>
+const SUPPORT_LABELS = {
+ en:{title:"Support",sub:"Official support contact for Plague-Strike Zombie.",noticeTitle:"Pre-release notice:",notice:"The game and its online support systems are still in preparation. This page currently provides an email contact; it does not represent a live ticketing system or guarantee a response time.",footer:"Plague-Strike Zombie · Support contact · Pre-release"},
+ ru:{title:"Поддержка",sub:"Официальный контакт службы поддержки Plague-Strike Zombie.",noticeTitle:"Информация до релиза:",notice:"Игра и её онлайн-службы поддержки ещё готовятся. Сейчас на этой странице указан адрес электронной почты; это не действующая тикет-система и не гарантия срока ответа.",footer:"Plague-Strike Zombie · Контакт поддержки · До релиза"},
+ uk:{title:"Підтримка",sub:"Офіційний контакт служби підтримки Plague-Strike Zombie.",noticeTitle:"Інформація до релізу:",notice:"Гра та її онлайн-служби підтримки ще готуються. Наразі на цій сторінці вказано адресу електронної пошти; це не діюча система заявок і не гарантія строку відповіді.",footer:"Plague-Strike Zombie · Контакт підтримки · До релізу"},
+ de:{title:"Support",sub:"Offizielle Support-Kontaktstelle für Plague-Strike Zombie.",noticeTitle:"Hinweis vor der Veröffentlichung:",notice:"Das Spiel und seine Online-Supportsysteme befinden sich noch in Vorbereitung. Diese Seite bietet derzeit eine E-Mail-Kontaktadresse; sie ist kein aktives Ticketsystem und garantiert keine Antwortzeit.",footer:"Plague-Strike Zombie · Supportkontakt · Vor Veröffentlichung"},
+ zh:{title:"客户支持",sub:"Plague-Strike Zombie 官方支持联系方式。",noticeTitle:"发布前说明：",notice:"游戏及其在线支持系统仍在准备中。本页面目前仅提供电子邮件联系方式，并非实时工单系统，也不保证回复时间。",footer:"Plague-Strike Zombie · 支持联系方式 · 发布前"},
+ ar:{title:"الدعم",sub:"جهة الاتصال الرسمية لدعم Plague-Strike Zombie.",noticeTitle:"إشعار ما قبل الإطلاق:",notice:"لا تزال اللعبة وأنظمة الدعم عبر الإنترنت قيد الإعداد. توفر هذه الصفحة حاليًا عنوان بريد إلكتروني فقط؛ وهي ليست نظام تذاكر مباشرًا ولا تضمن وقتًا للرد.",footer:"Plague-Strike Zombie · جهة اتصال الدعم · قبل الإطلاق"}
+};
+function setSupportLanguage(code){
+ const lang=SUPPORT_LABELS[code]?code:"en", d=SUPPORT_LABELS[lang];
+ document.documentElement.lang=lang==="zh"?"zh-CN":lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("support-title").textContent=d.title;
+ document.getElementById("support-subtitle").textContent=d.sub;
+ document.getElementById("notice-title").textContent=d.noticeTitle;
+ document.getElementById("notice-text").textContent=d.notice;
+ document.getElementById("support-footer").textContent=d.footer;
+ document.querySelectorAll(".panel").forEach(el=>el.classList.toggle("active",el.id===lang));
+}
+PSZLanguage.bindSelect("language",["en","ru","uk","de","zh","ar"],setSupportLanguage);
+</script>
 </body>
 </html>
