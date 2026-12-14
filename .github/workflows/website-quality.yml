@@ -48,3 +48,32 @@ jobs:
             playwright-report/
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Email test result
+        if: always() && env.PSZ_GMAIL_APP_PASSWORD != ''
+        env:
+          PSZ_GMAIL_APP_PASSWORD: ${{ secrets.PSZ_GMAIL_APP_PASSWORD }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python - <<'PY'
+          import os, smtplib
+          from email.message import EmailMessage
+          from datetime import datetime, timezone
+
+          status = os.environ.get("JOB_STATUS", "unknown")
+          msg = EmailMessage()
+          msg["From"] = "Plague-Strike Zombie Website Checks <kira2000a00@gmail.com>"
+          msg["To"] = "kira2000a00@gmail.com"
+          msg["Subject"] = f"[Plague-Strike Zombie] Website checks: {status.upper()}"
+          msg.set_content(
+              f"Website quality workflow result: {status.upper()}\\n\\n"
+              f"Repository: {os.environ.get('GITHUB_REPOSITORY')}\\n"
+              f"Workflow run: {os.environ.get('GITHUB_SERVER_URL')}/{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{os.environ.get('GITHUB_RUN_ID')}\\n"
+              f"Commit: {os.environ.get('GITHUB_SHA')}\\n"
+              f"Completed check time (UTC): {datetime.now(timezone.utc).isoformat()}\\n\\n"
+              "Open the workflow run for the test log, screenshots, and report artifact."
+          )
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
+              smtp.login("kira2000a00@gmail.com", os.environ["PSZ_GMAIL_APP_PASSWORD"])
+              smtp.send_message(msg)
+          PY
