@@ -137,3 +137,35 @@ for (const pageInfo of pages) {
     expect(pageErrors, "No uncaught JavaScript errors").toEqual([]);
   });
 }
+
+test("Cross-page navigation targets and support email are valid", async ({ page, request }) => {
+  const internalBase = "https://kira2000a00-art.github.io/";
+  const expectedPages = [
+    "https://kira2000a00-art.github.io/privacy-policy/",
+    "https://kira2000a00-art.github.io/privacy-policy/support/",
+    "https://kira2000a00-art.github.io/privacy-policy/terms-of-service.html",
+    "https://kira2000a00-art.github.io/delete-account/"
+  ];
+
+  for (const url of expectedPages) {
+    const response = await page.goto(url, { waitUntil: "domcontentloaded" });
+    expect(response, `Expected a response from ${url}`).not.toBeNull();
+    expect(response.status(), `Expected HTTP 200 from ${url}`).toBe(200);
+
+    const navigationTargets = await page.locator('a[href^="' + internalBase + '"]')
+      .evaluateAll(nodes => [...new Set(nodes.map(node => node.href))]);
+
+    for (const target of navigationTargets) {
+      const targetResponse = await request.get(target);
+      expect(targetResponse.status(), `Navigation target must return HTTP 200: ${target}`).toBe(200);
+    }
+
+    const mailLinks = await page.locator('a[href^="mailto:"]').evaluateAll(nodes =>
+      nodes.map(node => node.getAttribute("href"))
+    );
+    if (url === expectedPages[0] || url === expectedPages[1] || url === expectedPages[2] || url === expectedPages[3]) {
+      expect(mailLinks.some(href => href === "mailto:kira2000a00@gmail.com"),
+        `Official support email must be present on ${url}`).toBeTruthy();
+    }
+  }
+});
