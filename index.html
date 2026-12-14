@@ -36,11 +36,9 @@
 
 }
 
-* {
+* { box-sizing: border-box; }
 
-    box-sizing: border-box;
-
-}
+html { scroll-behavior: smooth; }
 
 body {
 
@@ -66,9 +64,7 @@ body {
 
 }
 
-.header,
-
-.document {
+.header, .document {
 
     background: var(--surface);
 
@@ -78,15 +74,11 @@ body {
 
     padding: 30px;
 
-    box-shadow: 0 8px 25px rgba(20, 50, 30, 0.04);
+    box-shadow: 0 8px 25px rgba(20,50,30,.04);
 
 }
 
-.header {
-
-    margin-bottom: 18px;
-
-}
+.header { margin-bottom: 18px; }
 
 .brand {
 
@@ -122,29 +114,13 @@ h2 {
 
 }
 
-p {
+p { margin: 9px 0; }
 
-    margin: 9px 0;
+ul { padding-left: 24px; }
 
-}
+li { margin: 7px 0; }
 
-ul {
-
-    padding-left: 24px;
-
-}
-
-li {
-
-    margin: 7px 0;
-
-}
-
-.muted {
-
-    color: var(--muted);
-
-}
+.muted { color: var(--muted); }
 
 .notice {
 
@@ -160,6 +136,28 @@ li {
 
 }
 
+.language-radio {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0,0,0,0);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
 .language-selector {
 
     display: flex;
@@ -169,16 +167,6 @@ li {
     gap: 8px;
 
     margin-top: 22px;
-
-}
-
-.language-selector input {
-
-    position: absolute;
-
-    opacity: 0;
-
-    pointer-events: none;
 
 }
 
@@ -198,17 +186,23 @@ li {
 
     background: white;
 
-    transition: 0.2s;
+    transition: .2s;
 
 }
 
-.language-selector label:hover {
+.language-selector label:hover { border-color: var(--green); }
 
-    border-color: var(--green);
+#lang-en:checked ~ .header label[for="lang-en"],
 
-}
+#lang-ru:checked ~ .header label[for="lang-ru"],
 
-.language-selector input:checked + label {
+#lang-uk:checked ~ .header label[for="lang-uk"],
+
+#lang-de:checked ~ .header label[for="lang-de"],
+
+#lang-zh:checked ~ .header label[for="lang-zh"],
+
+#lang-ar:checked ~ .header label[for="lang-ar"] {
 
     background: var(--green);
 
@@ -218,7 +212,17 @@ li {
 
 }
 
-.language-selector input:focus-visible + label {
+#lang-en:focus-visible ~ .header label[for="lang-en"],
+
+#lang-ru:focus-visible ~ .header label[for="lang-ru"],
+
+#lang-uk:focus-visible ~ .header label[for="lang-uk"],
+
+#lang-de:focus-visible ~ .header label[for="lang-de"],
+
+#lang-zh:focus-visible ~ .header label[for="lang-zh"],
+
+#lang-ar:focus-visible ~ .header label[for="lang-ar"] {
 
     outline: 3px solid #9bc9aa;
 
@@ -226,13 +230,21 @@ li {
 
 }
 
-.language {
+.language { display: none; margin-top: 18px; }
 
-    display: none;
+.header-copy { display: none; }
 
-    margin-top: 18px;
+#lang-en:checked ~ .header .copy-en,
 
-}
+#lang-ru:checked ~ .header .copy-ru,
+
+#lang-uk:checked ~ .header .copy-uk,
+
+#lang-de:checked ~ .header .copy-de,
+
+#lang-zh:checked ~ .header .copy-zh,
+
+#lang-ar:checked ~ .header .copy-ar,
 
 #lang-en:checked ~ .content #content-en,
 
@@ -258,6 +270,8 @@ li {
 
 }
 
+[dir="rtl"] ul { padding-left: 0; padding-right: 24px; }
+
 footer {
 
     text-align: center;
@@ -270,17 +284,29 @@ footer {
 
 }
 
-@media (max-width: 600px) {
+.footer-copy { display: none; }
 
-    .container {
+#lang-en:checked ~ footer .copy-en,
 
-        margin: 12px auto;
+#lang-ru:checked ~ footer .copy-ru,
 
-    }
+#lang-uk:checked ~ footer .copy-uk,
 
-    .header,
+#lang-de:checked ~ footer .copy-de,
 
-    .document {
+#lang-zh:checked ~ footer .copy-zh,
+
+#lang-ar:checked ~ footer .copy-ar {
+
+    display: inline;
+
+}
+
+@media(max-width:600px) {
+
+    .container { margin: 12px auto; }
+
+    .header, .document {
 
         padding: 20px;
 
@@ -288,23 +314,11 @@ footer {
 
     }
 
-    h1 {
+    h1 { font-size: 29px; }
 
-        font-size: 29px;
+    h2 { font-size: 19px; }
 
-    }
-
-    h2 {
-
-        font-size: 19px;
-
-    }
-
-    .language-selector label {
-
-        padding: 8px 11px;
-
-    }
+    .language-selector label { padding: 8px 11px; }
 
 }
 
@@ -316,49 +330,95 @@ footer {
 
 <main class="container">
 
+<!-- LANGUAGE CONTROLS -->
+
+<input class="language-radio" type="radio" name="language" id="lang-en" checked>
+
+<input class="language-radio" type="radio" name="language" id="lang-ru">
+
+<input class="language-radio" type="radio" name="language" id="lang-uk">
+
+<input class="language-radio" type="radio" name="language" id="lang-de">
+
+<input class="language-radio" type="radio" name="language" id="lang-zh">
+
+<input class="language-radio" type="radio" name="language" id="lang-ar">
+
 <header class="header">
 
 <div class="brand">PLAGUE-STRIKE ZOMBIE</div>
 
+<div class="header-copy copy-en">
+
 <h1>Privacy Policy</h1>
 
-<p class="muted">
+<p class="muted">Pre-release project draft · Version 0.1</p>
 
-Pre-release project draft · Version 0.1
+<div class="notice"><strong>Important notice:</strong> This is a pre-release privacy policy draft describing the planned game and its intended data practices. It does not claim that all listed systems or services are already operational. Before publication, the document must be checked against the actual game, backend, platform integrations, service providers and applicable laws.</div>
 
-</p>
+</div>
 
-<div class="notice">
+<div class="header-copy copy-ru">
 
-<strong>Important notice:</strong>
+<h1>Политика конфиденциальности</h1>
 
-This is a pre-release privacy policy draft describing the planned game and its intended data practices. It does not claim that all listed systems or services are already operational. Before publication, the document must be checked against the actual game, backend, platform integrations, service providers and applicable laws.
+<p class="muted">Предрелизный проект документа · Версия 0.1</p>
+
+<div class="notice"><strong>Важное уведомление:</strong> Это предварительный проект политики конфиденциальности, описывающий планируемую игру и предполагаемые практики обработки данных. Документ не утверждает, что все перечисленные системы и сервисы уже работают. Перед публикацией необходимо сверить его с фактической игрой, Backend, платформенными интеграциями, поставщиками услуг и применимым законодательством.</div>
+
+</div>
+
+<div class="header-copy copy-uk">
+
+<h1>Політика конфіденційності</h1>
+
+<p class="muted">Передрелізний проєкт документа · Версія 0.1</p>
+
+<div class="notice"><strong>Важливе повідомлення:</strong> Це попередній проєкт політики конфіденційності, який описує заплановану гру та передбачувані практики обробки даних. Документ не стверджує, що всі зазначені системи та сервіси вже працюють. Перед публікацією його необхідно звірити з фактичною грою, Backend, платформними інтеграціями, постачальниками послуг і чинним законодавством.</div>
+
+</div>
+
+<div class="header-copy copy-de">
+
+<h1>Datenschutzerklärung</h1>
+
+<p class="muted">Vorabentwurf · Version 0.1</p>
+
+<div class="notice"><strong>Wichtiger Hinweis:</strong> Dieser vorläufige Entwurf beschreibt das geplante Spiel und die vorgesehenen Datenverarbeitungspraktiken. Er behauptet nicht, dass alle aufgeführten Systeme und Dienste bereits in Betrieb sind. Vor der Veröffentlichung muss das Dokument anhand des tatsächlichen Spiels, Backends, der Plattformintegrationen, Dienstleister und geltenden Gesetze überprüft werden.</div>
+
+</div>
+
+<div class="header-copy copy-zh">
+
+<h1>隐私政策</h1>
+
+<p class="muted">预发布项目草案 · 版本 0.1</p>
+
+<div class="notice"><strong>重要通知：</strong>本文件是预发布隐私政策草案，描述计划中的游戏及其预期数据处理方式。本文件并不表示所有列出的系统或服务已经投入运行。发布前，必须根据实际游戏、后端、平台集成、服务提供商及适用法律进行核实。</div>
+
+</div>
+
+<div class="header-copy copy-ar" dir="rtl">
+
+<h1>سياسة الخصوصية</h1>
+
+<p class="muted">مسودة ما قبل الإصدار · الإصدار 0.1</p>
+
+<div class="notice"><strong>تنبيه مهم:</strong> هذه مسودة أولية لسياسة الخصوصية تصف اللعبة المخطط لها وممارسات معالجة البيانات المقصودة. ولا تدّعي أن جميع الأنظمة أو الخدمات المذكورة تعمل بالفعل. يجب مراجعة الوثيقة قبل النشر وفقاً للعبة الفعلية والخادم الخلفي وتكاملات المنصات ومقدمي الخدمات والقوانين المعمول بها.</div>
 
 </div>
 
 <div class="language-selector">
 
-<input type="radio" name="language" id="lang-en" checked>
-
 <label for="lang-en">English</label>
-
-<input type="radio" name="language" id="lang-ru">
 
 <label for="lang-ru">Русский</label>
 
-<input type="radio" name="language" id="lang-uk">
-
 <label for="lang-uk">Українська</label>
-
-<input type="radio" name="language" id="lang-de">
 
 <label for="lang-de">Deutsch</label>
 
-<input type="radio" name="language" id="lang-zh">
-
 <label for="lang-zh">中文</label>
-
-<input type="radio" name="language" id="lang-ar">
 
 <label for="lang-ar">العربية</label>
 
@@ -778,6 +838,8 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <p>Залежно від застосовного законодавства гравці можуть мати право на доступ до персональних даних, їх виправлення, видалення, обмеження обробки або отримання копії певних відомостей.</p>
 
+<p>Також може існувати право заперечувати проти певних видів обробки або звертатися до компетентного органу із захисту даних.</p>
+
 <p>До запуску необхідно створити офіційну процедуру запитів і спосіб перевірки особи заявника.</p>
 
 <h2>10. Видалення акаунта</h2>
@@ -797,6 +859,8 @@ This is a pre-release privacy policy draft describing the planned game and its i
 <h2>12. Зміни політики</h2>
 
 <p>Політика може оновлюватися в разі зміни функцій гри, постачальників послуг, обробки даних або правових вимог.</p>
+
+<p>В опублікованій версії мають бути зазначені дата набрання чинності та інформація про суттєві зміни.</p>
 
 <h2>13. Контакти</h2>
 
@@ -874,35 +938,51 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <p>Serverinhaber und berechtigte Administratoren können die zur Verwaltung ihrer Server erforderlichen begrenzten Informationen erhalten.</p>
 
+<p>Die endgültige Erklärung muss die tatsächlich verwendeten Anbieter und ihre Rollen nennen.</p>
+
 <h2>7. Speicherung und Sicherheit</h2>
 
 <p>Hosting-Standorte, Speicherregionen, Sicherheitsmaßnahmen und Backup-Verfahren sind in diesem Entwurf noch nicht festgelegt.</p>
 
 <p>Diese Angaben müssen vor Veröffentlichung geprüft und korrekt beschrieben werden. Geplante Maßnahmen können Zugriffskontrollen, geringstmögliche Berechtigungen, Verschlüsselung bei der Übertragung und Sicherheitsüberwachung umfassen.</p>
 
+<p>Keine Sicherheitsmaßnahme wird als umgesetzt bezeichnet, bevor sie überprüft wurde.</p>
+
 <h2>8. Aufbewahrungsfristen</h2>
 
-<p>Konkrete Aufbewahrungsfristen sind noch nicht festgelegt. Vor Veröffentlichung müssen Fristen für Kontodaten, Spieldaten, Moderationsdaten, Sicherheitsprotokolle, Supportanfragen, Transaktionen und Backups definiert werden.</p>
+<p>Konkrete Aufbewahrungsfristen sind noch nicht festgelegt.</p>
+
+<p>Vor Veröffentlichung müssen Fristen für Kontodaten, Spieldaten, Moderationsdaten, Sicherheitsprotokolle, Supportanfragen, Transaktionen und Backups definiert werden.</p>
+
+<p>Daten sollten nicht länger gespeichert werden, als es für den angegebenen Zweck oder aufgrund geltender gesetzlicher Anforderungen erforderlich ist.</p>
 
 <h2>9. Datenschutzrechte</h2>
 
 <p>Je nach anwendbarem Recht können Spieler Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung personenbezogener Daten verlangen.</p>
 
+<p>Spieler können außerdem das Recht haben, bestimmten Verarbeitungsvorgängen zu widersprechen oder sich an eine zuständige Datenschutzbehörde zu wenden.</p>
+
 <p>Vor dem Start müssen ein offizielles Anfrageverfahren und eine Identitätsprüfung eingerichtet werden.</p>
 
 <h2>10. Kontolöschung</h2>
 
-<p>Das Projekt sieht ein Verfahren zur Kontolöschung vor. Das endgültige Verfahren muss die Kontoinhaberschaft überprüfen und die Folgen für Profil, Fortschritt, Inventar, Moderationsdaten und gesetzlich aufzubewahrende Transaktionsdaten erklären.</p>
+<p>Das Projekt sieht ein Verfahren zur Kontolöschung vor.</p>
+
+<p>Das endgültige Verfahren muss die Kontoinhaberschaft überprüfen und die Folgen für Profil, Fortschritt, Inventar, Moderationsdaten und gesetzlich aufzubewahrende Transaktionsdaten erklären.</p>
 
 <p>Dieser Entwurf behauptet nicht, dass bereits ein funktionierendes Löschsystem verfügbar ist.</p>
 
 <h2>11. Kinder und Altersanforderungen</h2>
 
-<p>Die endgültige Altersfreigabe und Teilnahmebedingungen sind noch nicht festgelegt. Sie müssen vor Veröffentlichung anhand der Spielinhalte, Zielmärkte, Plattformregeln und geltenden Gesetze bestimmt werden.</p>
+<p>Die endgültige Altersfreigabe und Teilnahmebedingungen sind noch nicht festgelegt.</p>
+
+<p>Sie müssen vor Veröffentlichung anhand der Spielinhalte, Zielmärkte, Plattformregeln und geltenden Gesetze bestimmt werden.</p>
 
 <h2>12. Änderungen dieser Erklärung</h2>
 
 <p>Diese Erklärung kann bei Änderungen der Spielfunktionen, Dienstleister, Datenverarbeitung oder rechtlichen Anforderungen aktualisiert werden.</p>
+
+<p>Die veröffentlichte Version sollte das Datum des Inkrafttretens und Informationen über wesentliche Änderungen enthalten.</p>
 
 <h2>13. Kontakt</h2>
 
@@ -960,7 +1040,7 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <h2>4. 数据处理目的</h2>
 
-<p>相关功能实施后，数据可能用于玩家身份验证、账户保护、匹配服务、专用服务器和跨平台游戏、玩家资料、进度、统计和库存管理、服务器管理、作弊检测、安全保护及客服支持。</p>
+<p>相关功能实施后，数据可能用于玩家身份验证、账户保护、匹配服务、专用服务器和跨平台游戏、玩家资料、进度、统计和库存管理、服务器管理、作弊检测、安全保护、客服支持及履行适用的法律义务。</p>
 
 <h2>5. 服务器封禁与全游戏处罚</h2>
 
@@ -970,7 +1050,7 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <p>服务器封禁计划仅在作出处罚的服务器内生效，不会自动限制玩家进入其他服务器。</p>
 
-<p><strong>全游戏处罚：</strong>对于影响整个游戏或其在线服务的严重违规行为，游戏运营方可以单独实施全局限制。</p>
+<p><strong>全游戏处罚：</strong>对于影响整个游戏或其在线服务的严重违规行为，游戏运营方可以根据最终规则和审查程序单独实施全局限制。</p>
 
 <p>管理记录可能包括 PlayerID、平台标识符、服务器 ID、处罚类型、原因、期限、时间和管理员身份。</p>
 
@@ -978,37 +1058,53 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <p>根据最终架构，必要信息可能由平台服务商、在线服务商、托管和基础设施提供商、反作弊服务商及客服提供商处理。</p>
 
-<p>服务器所有者和授权管理员可能获得管理服务器所必需的有限信息。</p>
+<p>服务器所有者和授权管理员可能获得管理服务器所必需的有限玩家及管理信息。</p>
+
+<p>最终政策将列明实际使用的服务提供商及其角色。</p>
 
 <h2>7. 存储与安全</h2>
 
 <p>本草案尚未确定托管地点、存储区域、安全措施和备份程序。</p>
 
-<p>发布前必须核实并准确说明这些信息。计划中的保护措施可能包括访问控制、最小权限、传输加密和安全监控。</p>
+<p>发布前必须核实并准确说明这些信息。计划中的保护措施可能包括访问控制、最小权限、传输加密、安全凭据管理和安全监控。</p>
+
+<p>未经核实，不会将任何安全措施描述为已经实施。</p>
 
 <h2>8. 数据保留期限</h2>
 
-<p>具体保留期限尚未确定。发布前必须分别确定账户数据、游戏数据、管理记录、安全日志、客服请求、交易记录和备份的保留期限。</p>
+<p>具体保留期限尚未确定。</p>
+
+<p>发布前必须分别确定账户数据、游戏数据、管理记录、安全日志、客服请求、交易记录和备份的保留期限。</p>
+
+<p>数据保存时间不应超过实现既定目的或遵守适用法律所必需的期限。</p>
 
 <h2>9. 隐私权利</h2>
 
-<p>根据适用法律，玩家可能有权请求访问、更正、删除或限制处理个人数据。</p>
+<p>根据适用法律，玩家可能有权请求访问、更正、删除或限制处理个人数据，也可能有权获取某些个人数据的副本。</p>
+
+<p>玩家还可能有权反对某些数据处理活动，或联系有管辖权的数据保护机构。</p>
 
 <p>上线前必须建立正式请求流程和身份验证方式。</p>
 
 <h2>10. 账户删除</h2>
 
-<p>项目计划提供账户删除流程。最终流程必须验证账户所有权，并说明删除对资料、进度、库存、管理记录以及依法必须保留的交易记录的影响。</p>
+<p>项目计划提供账户删除流程。</p>
+
+<p>最终流程必须验证账户所有权，并说明删除对资料、进度、库存、管理记录以及依法必须保留的交易记录的影响。</p>
 
 <p>本草案并不表示目前已有可用的账户删除系统。</p>
 
 <h2>11. 儿童与年龄要求</h2>
 
-<p>最终年龄评级和参与要求尚未确定。发布前必须根据游戏内容、目标市场、平台规则和适用法律确定相关政策。</p>
+<p>最终年龄评级和参与要求尚未确定。</p>
+
+<p>发布前必须根据游戏内容、目标市场、平台规则和适用的儿童隐私法律确定相关要求。</p>
 
 <h2>12. 政策变更</h2>
 
 <p>当游戏功能、服务提供商、数据处理方式或法律要求发生变化时，本政策可能更新。</p>
+
+<p>发布版本应注明生效日期以及重大变更的信息。</p>
 
 <h2>13. 联系方式</h2>
 
@@ -1066,7 +1162,7 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <h2>4. أغراض معالجة البيانات</h2>
 
-<p>بعد تنفيذ الميزات، قد تُستخدم البيانات لمصادقة اللاعبين وحماية الحسابات وتشغيل التوفيق بين اللاعبين والخوادم المخصصة واللعب المشترك وإدارة الملفات الشخصية والتقدم والإحصاءات والمخزون والإشراف واكتشاف الغش وحماية الأمان وتقديم الدعم.</p>
+<p>بعد تنفيذ الميزات، قد تُستخدم البيانات لمصادقة اللاعبين وحماية الحسابات وتشغيل التوفيق بين اللاعبين والخوادم المخصصة واللعب المشترك وإدارة الملفات الشخصية والتقدم والإحصاءات والمخزون والإشراف واكتشاف الغش وحماية الأمان وتقديم الدعم والامتثال للالتزامات القانونية المعمول بها.</p>
 
 <h2>5. حظر الخوادم والجزاءات العامة</h2>
 
@@ -1076,7 +1172,7 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <p>يُفترض أن يقتصر حظر الخادم على الخادم الذي صدر فيه، وألا يمنع اللاعب تلقائياً من الانضمام إلى خوادم أخرى.</p>
 
-<p><strong>الجزاءات العامة:</strong> يجوز لمشغل اللعبة فرض قيود على مستوى اللعبة في حالات المخالفات الخطيرة التي تؤثر في اللعبة أو خدماتها.</p>
+<p><strong>الجزاءات العامة:</strong> يجوز لمشغل اللعبة فرض قيود على مستوى اللعبة في حالات المخالفات الخطيرة التي تؤثر في اللعبة أو خدماتها عبر الإنترنت، وفقاً للقواعد وإجراءات المراجعة النهائية.</p>
 
 <p>قد تتضمن سجلات الإشراف PlayerID ومعرّف المنصة ومعرّف الخادم ونوع الجزاء وسببه ومدته ووقته وهوية المسؤول.</p>
 
@@ -1084,37 +1180,53 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <p>بحسب البنية النهائية، قد تعالج البيانات اللازمة جهات المنصات ومزودو الخدمات عبر الإنترنت والاستضافة والبنية التحتية ومكافحة الغش والدعم.</p>
 
-<p>قد يحصل مالكو الخوادم والمسؤولون المخوّلون على المعلومات المحدودة اللازمة لإدارة خوادمهم.</p>
+<p>قد يحصل مالكو الخوادم والمسؤولون المخوّلون على المعلومات المحدودة المتعلقة باللاعبين والإشراف واللازمة لإدارة خوادمهم.</p>
+
+<p>ستحدد السياسة النهائية مقدمي الخدمات المستخدمين فعلياً وأدوارهم.</p>
 
 <h2>7. التخزين والأمان</h2>
 
 <p>لم تُحدد بعد مواقع الاستضافة ومناطق التخزين وتدابير الأمان وإجراءات النسخ الاحتياطي.</p>
 
-<p>يجب التحقق من هذه التفاصيل ووصفها بدقة قبل الإصدار. وقد تشمل التدابير المخطط لها ضوابط الوصول ومبدأ أقل قدر من الصلاحيات والتشفير أثناء النقل والمراقبة الأمنية.</p>
+<p>يجب التحقق من هذه التفاصيل ووصفها بدقة قبل الإصدار. وقد تشمل التدابير المخطط لها ضوابط الوصول ومبدأ أقل قدر من الصلاحيات والتشفير أثناء النقل والتعامل الآمن مع بيانات الاعتماد والمراقبة الأمنية.</p>
+
+<p>لن يتم وصف أي إجراء أمني بأنه مطبق قبل التحقق منه.</p>
 
 <h2>8. مدة الاحتفاظ بالبيانات</h2>
 
-<p>لم تُحدد مدد الاحتفاظ الدقيقة بعد. يجب تحديد مدد منفصلة لبيانات الحساب واللعب والإشراف وسجلات الأمان وطلبات الدعم والمعاملات والنسخ الاحتياطية قبل النشر.</p>
+<p>لم تُحدد مدد الاحتفاظ الدقيقة بعد.</p>
+
+<p>يجب تحديد مدد منفصلة لبيانات الحساب واللعب والإشراف وسجلات الأمان وطلبات الدعم والمعاملات والنسخ الاحتياطية قبل النشر.</p>
+
+<p>ينبغي ألا تُحتفظ بالبيانات لمدة أطول من اللازم لتحقيق الغرض المحدد أو الامتثال للمتطلبات القانونية.</p>
 
 <h2>9. حقوق الخصوصية</h2>
 
-<p>بحسب القانون المنطبق، قد يحق للاعب طلب الوصول إلى البيانات الشخصية أو تصحيحها أو حذفها أو تقييد معالجتها.</p>
+<p>بحسب القانون المنطبق، قد يحق للاعب طلب الوصول إلى البيانات الشخصية أو تصحيحها أو حذفها أو تقييد معالجتها أو الحصول على نسخة من بعض المعلومات.</p>
+
+<p>وقد يحق للاعب أيضاً الاعتراض على بعض أنشطة المعالجة أو الاتصال بسلطة مختصة بحماية البيانات.</p>
 
 <p>يجب إنشاء إجراء رسمي للطلبات وطريقة للتحقق من الهوية قبل الإطلاق.</p>
 
 <h2>10. حذف الحساب</h2>
 
-<p>يخطط المشروع لتوفير إجراء لحذف الحساب. ويجب أن يتحقق الإجراء النهائي من ملكية الحساب وأن يوضح أثر الحذف على الملف الشخصي والتقدم والمخزون وسجلات الإشراف وسجلات المعاملات التي يجب الاحتفاظ بها قانوناً.</p>
+<p>يخطط المشروع لتوفير إجراء لحذف الحساب.</p>
+
+<p>ويجب أن يتحقق الإجراء النهائي من ملكية الحساب وأن يوضح أثر الحذف على الملف الشخصي والتقدم والمخزون وسجلات الإشراف وسجلات المعاملات التي يجب الاحتفاظ بها قانوناً.</p>
 
 <p>لا تدّعي هذه المسودة أن نظام حذف فعالاً متاح حالياً.</p>
 
 <h2>11. الأطفال ومتطلبات العمر</h2>
 
-<p>لم يُحدد التصنيف العمري النهائي وشروط الأهلية بعد. ويجب تحديدها قبل الإصدار وفق محتوى اللعبة والأسواق المستهدفة وقواعد المنصات والقوانين المنطبقة.</p>
+<p>لم يُحدد التصنيف العمري النهائي وشروط الأهلية بعد.</p>
+
+<p>ويجب تحديدها قبل الإصدار وفق محتوى اللعبة والأسواق المستهدفة وقواعد المنصات والقوانين المعمول بها لحماية خصوصية الأطفال.</p>
 
 <h2>12. التغييرات على السياسة</h2>
 
 <p>قد يتم تحديث هذه السياسة عند تغيير ميزات اللعبة أو مقدمي الخدمات أو ممارسات معالجة البيانات أو المتطلبات القانونية.</p>
+
+<p>ينبغي أن يتضمن الإصدار المنشور تاريخ سريانه ومعلومات عن التغييرات الجوهرية.</p>
 
 <h2>13. الاتصال</h2>
 
@@ -1130,7 +1242,17 @@ This is a pre-release privacy policy draft describing the planned game and its i
 
 <footer>
 
-Plague-Strike Zombie · Pre-release Privacy Policy Draft
+<span class="footer-copy copy-en">Plague-Strike Zombie · Pre-release Privacy Policy Draft</span>
+
+<span class="footer-copy copy-ru">Plague-Strike Zombie · Предрелизная политика конфиденциальности</span>
+
+<span class="footer-copy copy-uk">Plague-Strike Zombie · Передрелізна політика конфіденційності</span>
+
+<span class="footer-copy copy-de">Plague-Strike Zombie · Vorläufige Datenschutzerklärung</span>
+
+<span class="footer-copy copy-zh">Plague-Strike Zombie · 预发布隐私政策草案</span>
+
+<span class="footer-copy copy-ar" dir="rtl">Plague-Strike Zombie · مسودة سياسة الخصوصية</span>
 
 </footer>
 
