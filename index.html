@@ -331,7 +331,6 @@ footer {
 }
 
 
-[dir="rtl"] .language-select{right:auto!important;left:20px!important;direction:rtl}
 @media(max-width:600px){.header{padding:16px 20px 20px!important}}
 [dir="rtl"] .header-copy{direction:rtl;text-align:right}
 
@@ -1278,8 +1277,6 @@ PSZLanguage.bindSelect("language", ["en","ru","uk","de","zh","ar"], function (la
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   var languageButton = document.getElementById("language");
-  languageButton.style.left = lang === "ar" ? "20px" : "auto";
-  languageButton.style.right = lang === "ar" ? "auto" : "20px";
   languageButton.style.direction = lang === "ar" ? "rtl" : "ltr";
   document.querySelectorAll(".header-copy").forEach(function (el) { el.classList.toggle("active", el.classList.contains("copy-" + lang)); });
   document.querySelectorAll(".language").forEach(function (el) { el.classList.toggle("active", el.id === "content-" + lang); });
