@@ -330,20 +330,7 @@ footer {
 
 <main class="container">
 
-<!-- LANGUAGE CONTROLS -->
-
-<input class="language-radio" type="radio" name="language" id="lang-en" checked>
-
-<input class="language-radio" type="radio" name="language" id="lang-ru">
-
-<input class="language-radio" type="radio" name="language" id="lang-uk">
-
-<input class="language-radio" type="radio" name="language" id="lang-de">
-
-<input class="language-radio" type="radio" name="language" id="lang-zh">
-
-<input class="language-radio" type="radio" name="language" id="lang-ar">
-
+<!-- SHARED LANGUAGE SELECTOR -->
 <header class="header">
 
 <div class="brand">PLAGUE-STRIKE ZOMBIE</div>
@@ -408,22 +395,10 @@ footer {
 
 </div>
 
-<div class="language-selector">
-
-<label for="lang-en">English</label>
-
-<label for="lang-ru">Русский</label>
-
-<label for="lang-uk">Українська</label>
-
-<label for="lang-de">Deutsch</label>
-
-<label for="lang-zh">中文</label>
-
-<label for="lang-ar">العربية</label>
-
-</div>
-
+<label class="language-label" for="language">Language / Язык / Мова</label>
+<select class="language-select" id="language" aria-label="Language">
+<option value="en">English</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="ar">العربية</option>
+</select>
 </header>
 
 <div class="content">
@@ -1271,9 +1246,12 @@ footer {
 
 <script src="https://kira2000a00-art.github.io/privacy-policy/assets/language.js"></script>
 <script>
-PSZLanguage.bindRadios("language", ["en","ru","uk","de","zh","ar"], function (lang) {
+PSZLanguage.bindSelect("language", ["en","ru","uk","de","zh","ar"], function (lang) {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll(".header-copy").forEach(function (el) { el.classList.toggle("active", el.classList.contains("copy-" + lang)); });
+  document.querySelectorAll(".language").forEach(function (el) { el.classList.toggle("active", el.id === "content-" + lang); });
+  document.querySelectorAll(".footer-copy").forEach(function (el) { el.classList.toggle("active", el.classList.contains("copy-" + lang)); });
 });
 </script>
 </body>
