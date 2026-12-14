@@ -69,6 +69,25 @@ for (const pageInfo of pages) {
       const visibleText = (await activeContent.innerText()).trim();
       expect(visibleText.length, `The ${language} content panel must contain text`).toBeGreaterThan(80);
 
+      if (pageInfo.name === "Account Deletion") {
+        for (let index = 0; index < 18; index++) {
+          const textNode = page.locator(`#t${index}`);
+          await expect(textNode, `Account Deletion text node t${index} must be visible in ${language}`).toBeVisible();
+          const textValue = (await textNode.innerText()).trim();
+          expect(textValue.length, `Account Deletion text node t${index} must be translated in ${language}`).toBeGreaterThan(0);
+        }
+        for (const fieldId of ["fn", "fi"]) {
+          const placeholder = await page.locator(`#${fieldId}`).getAttribute("placeholder");
+          expect((placeholder || "").trim().length, `Localized placeholder ${fieldId} in ${language}`).toBeGreaterThan(0);
+        }
+        await expect(page.locator("#fp option"), "Platform choices must be populated").toHaveCount(3);
+        expect(await page.locator("#fr option").count(), "Deletion reasons must be populated").toBeGreaterThan(1);
+        for (const linkId of ["#privacy-link", "#terms-link"]) {
+          const linkText = (await page.locator(linkId).innerText()).trim();
+          expect(linkText.length, `Localized footer link ${linkId} in ${language}`).toBeGreaterThan(0);
+        }
+      }
+
       const layout = await page.evaluate(() => {
         const row = document.querySelector(".psz-brand-row");
         const brand = row && row.querySelector(".brand");
@@ -91,6 +110,10 @@ for (const pageInfo of pages) {
       expect(layout.scrollWidth, "No horizontal page overflow").toBeLessThanOrEqual(layout.viewportWidth + 1);
       expect(layout.selectHeight, "Selector must have a visible height").toBeGreaterThanOrEqual(32);
       expect(layout.rowHeight, "Header row must not collapse").toBeGreaterThanOrEqual(32);
+      expect(
+        layout.brandRight <= layout.selectLeft || layout.selectRight <= layout.brandLeft,
+        "Brand and language selector must not overlap"
+      ).toBeTruthy();
 
       if (language === "ar") {
         expect(layout.selectLeft, "RTL selector should be on the left side of the brand row").toBeLessThan(layout.brandLeft);
