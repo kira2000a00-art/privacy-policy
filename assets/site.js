@@ -10,6 +10,7 @@
   ar:["الدعم","سياسة الخصوصية","شروط الخدمة","حذف الحساب","Plague-Strike Zombie · مسودة شروط الخدمة قبل الإطلاق"]
  };
  const languageNames={en:"Choose language",ru:"Выбрать язык",uk:"Вибрати мову",de:"Sprache auswählen",zh:"选择语言",ar:"اختر اللغة"};
+ const footerNames={en:"Site links",ru:"Ссылки сайта",uk:"Посилання сайту",de:"Seitenlinks",zh:"网站链接",ar:"روابط الموقع"};
  function update(){
   const selector=document.querySelector("#language,#ls");
   let lang=selector&&selector.value?selector.value:(document.documentElement.lang||"en").toLowerCase();
@@ -21,6 +22,7 @@
   });
   document.querySelectorAll(".psz-i18n").forEach(node=>node.classList.toggle("active",node.getAttribute("data-psz-lang")===lang));
   document.querySelectorAll(".psz-language-select").forEach(node=>{node.setAttribute("aria-label",languageNames[lang]);node.setAttribute("title",languageNames[lang]);});
+  document.querySelectorAll(".psz-site-footer").forEach(node=>node.setAttribute("aria-label",footerNames[lang]));
   const heading=document.querySelector(".header-copy.active h1,#support-title,#page-title,#t0");
   if(heading)document.title=heading.textContent.trim()+" — Plague-Strike Zombie";
  }
