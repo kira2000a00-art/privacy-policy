@@ -193,6 +193,7 @@ footer{text-align:center;padding:24px 12px 32px;color:#64748b;font-size:12px}
 const labels={en:["Terms of Service","Rules for access to and use of Plague-Strike Zombie."],ru:["Пользовательское соглашение","Правила доступа к Plague-Strike Zombie и использования Игры."],uk:["Умови користування","Правила доступу до Plague-Strike Zombie та використання Гри."],de:["Nutzungsbedingungen","Regeln für den Zugang zu Plague-Strike Zombie und dessen Nutzung."],zh:["服务条款","Plague-Strike Zombie 的访问和使用规则。"],ar:["شروط الخدمة","قواعد الوصول إلى Plague-Strike Zombie واستخدامها."]};
 const select=document.getElementById("language");
 function setLanguage(code){const lang=labels[code]?code:"en";document.documentElement.lang=lang==="zh"?"zh-CN":lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.getElementById("page-title").textContent=labels[lang][0];document.getElementById("page-sub").textContent=labels[lang][1];document.querySelectorAll(".language").forEach(el=>el.classList.toggle("active",el.id==="content-"+lang));select.value=lang;}
-const browser=(navigator.language||"en").toLowerCase();setLanguage(labels[browser]?browser:(labels[browser.split("-")[0]]?browser.split("-")[0]:"en"));select.addEventListener("change",()=>setLanguage(select.value));
+PSZLanguage.bindSelect("language", ["en","ru","uk","de","zh","ar"], setLanguage);
 </script>
+<script src="https://kira2000a00-art.github.io/privacy-policy/assets/language.js"></script>
 </body></html>
