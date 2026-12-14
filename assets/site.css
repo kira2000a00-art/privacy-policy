@@ -14,3 +14,13 @@ button.btn{display:flex;width:100%;min-height:46px;margin-top:8px;padding:13px 1
 .psz-footer-link{display:inline-flex;align-items:center;min-height:32px;padding:4px 2px;border:0!important;border-radius:0!important;background:transparent!important;color:#247a4b!important;font:600 13px/1.4 Arial,Helvetica,sans-serif;text-decoration:none!important;box-shadow:none!important;transform:none!important}
 .psz-footer-link:hover{color:#195b37!important;text-decoration:underline!important;background:transparent!important;box-shadow:none!important;transform:none!important}
 .psz-footer-link:focus-visible{outline:2px solid #247a4b;outline-offset:3px}
+
+/* Unified language control and footer layout across all legal/support pages. */
+.psz-language-select{box-sizing:border-box;height:38px;min-height:38px;padding:8px 34px 8px 13px;border:1px solid #cbd5d1;border-radius:999px;background:#fff;color:#18221c;font:700 13px/20px Arial,Helvetica,sans-serif;max-width:190px;min-width:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.10);appearance:none;-webkit-appearance:none}
+.psz-language-select:focus-visible{outline:3px solid #9bc9aa;outline-offset:3px}
+.psz-site-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px;margin:24px auto 8px;padding:16px 12px;border-top:1px solid #dce6de;color:#68756c;font:13px/1.5 Arial,Helvetica,sans-serif;text-align:center}
+.psz-site-footer a{display:inline-flex;align-items:center;min-height:32px;padding:4px 2px;border:0!important;border-radius:0!important;background:transparent!important;color:#247a4b!important;font:600 13px/1.4 Arial,Helvetica,sans-serif;text-decoration:none!important;box-shadow:none!important;transform:none!important}
+.psz-site-footer a:hover{color:#195b37!important;text-decoration:underline!important}
+.psz-site-footer a:focus-visible{outline:2px solid #247a4b;outline-offset:3px}
+[dir=rtl] .psz-language-select{direction:rtl;text-align:right}
+@media(max-width:600px){.psz-site-footer{gap:6px 10px;margin-top:20px;padding:14px 8px}}
