@@ -81,3 +81,5 @@ header.psz-support-header .psz-brand-row .brand{color:#d1fae5!important}
   .psz-brand-row .psz-language-select{max-width:164px!important;font-size:12px!important}
   .top.psz-brand-row{width:calc(100% - 32px)!important;min-height:48px!important;margin-top:12px!important;padding:5px 0!important}
 }
+
+.top.account-top.psz-brand-row{max-width:640px!important}
