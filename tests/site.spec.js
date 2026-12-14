@@ -1,0 +1,80 @@
+const { test, expect } = require("@playwright/test");
+
+const pages = [
+  { name: "Privacy Policy", url: "https://kira2000a00-art.github.io/privacy-policy/" },
+  { name: "Support", url: "https://kira2000a00-art.github.io/privacy-policy/support/" },
+  { name: "Terms of Service", url: "https://kira2000a00-art.github.io/privacy-policy/terms-of-service.html" },
+  { name: "Account Deletion", url: "https://kira2000a00-art.github.io/delete-account/" }
+];
+const languages = ["en", "ru", "uk", "de", "zh", "ar"];
+
+for (const pageInfo of pages) {
+  test(`${pageInfo.name}: all languages, direction and responsive layout`, async ({ page }, testInfo) => {
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
+
+    const response = await page.goto(pageInfo.url, { waitUntil: "networkidle" });
+    expect(response, "The live page must return a response").not.toBeNull();
+    expect(response.status(), "The live page must return HTTP 200").toBe(200);
+
+    const selectors = page.locator("select.psz-language-select");
+    await expect(selectors, "Exactly one shared language selector must exist").toHaveCount(1);
+    const selector = selectors.first();
+    await expect(selector.locator("option")).toHaveCount(6);
+
+    const brandRow = page.locator(".psz-brand-row");
+    await expect(brandRow).toBeVisible();
+    const brand = brandRow.locator(".brand");
+    await expect(brand).toBeVisible();
+
+    for (const language of languages) {
+      await selector.selectOption(language);
+      await page.waitForTimeout(200);
+
+      const actualLang = await page.locator("html").getAttribute("lang");
+      expect((actualLang || "").toLowerCase().slice(0, 2), `HTML lang after selecting ${language}`).toBe(language);
+
+      const direction = await page.locator("html").getAttribute("dir");
+      expect(direction, `Document direction for ${language}`).toBe(language === "ar" ? "rtl" : "ltr");
+
+      const selectorCount = await page.locator("select.psz-language-select").count();
+      expect(selectorCount, "Language selector must not be duplicated after switching").toBe(1);
+
+      const layout = await page.evaluate(() => {
+        const row = document.querySelector(".psz-brand-row");
+        const brand = row && row.querySelector(".brand");
+        const select = row && row.querySelector("select.psz-language-select");
+        if (!row || !brand || !select) return null;
+        const a = brand.getBoundingClientRect();
+        const b = select.getBoundingClientRect();
+        return {
+          viewportWidth: document.documentElement.clientWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          brandRight: a.right,
+          brandLeft: a.left,
+          selectRight: b.right,
+          selectLeft: b.left,
+          rowHeight: row.getBoundingClientRect().height,
+          selectHeight: b.height
+        };
+      });
+      expect(layout, "Shared brand row must exist").not.toBeNull();
+      expect(layout.scrollWidth, "No horizontal page overflow").toBeLessThanOrEqual(layout.viewportWidth + 1);
+      expect(layout.selectHeight, "Selector must have a visible height").toBeGreaterThanOrEqual(32);
+      expect(layout.rowHeight, "Header row must not collapse").toBeGreaterThanOrEqual(32);
+
+      if (language === "ar") {
+        expect(layout.selectLeft, "RTL selector should be on the left side of the brand row").toBeLessThan(layout.brandLeft);
+      } else {
+        expect(layout.selectRight, "LTR selector should be on the right side of the brand row").toBeGreaterThan(layout.brandRight);
+      }
+    }
+
+    expect(pageErrors, "No uncaught JavaScript errors").toEqual([]);
+
+    await page.screenshot({
+      path: testInfo.outputPath(`${testInfo.project.name}-${pageInfo.name.toLowerCase().replace(/[^a-z]+/g, "-")}.png`),
+      fullPage: true
+    });
+  });
+}
