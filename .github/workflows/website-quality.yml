@@ -17,7 +17,7 @@ concurrency:
 jobs:
   browser-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,22 +27,22 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install Playwright
+      - name: Install Playwright browsers
         run: |
           npm install --no-save @playwright/test
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium firefox webkit
 
       - name: Wait for GitHub Pages deployment to settle
         run: sleep 75
 
-      - name: Run live-site browser checks
+      - name: Run cross-browser live-site checks
         run: npx playwright test
 
       - name: Upload screenshots and test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: website-quality-report
+          name: website-cross-browser-report
           path: |
             test-results/
             playwright-report/
