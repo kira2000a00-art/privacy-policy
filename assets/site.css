@@ -74,7 +74,7 @@ button.btn{display:flex;width:100%;min-height:46px;margin-top:8px;padding:13px 1
   padding:8px 0!important;
 }
 /* The Support banner keeps its green identity; only its inner row is standardized. */
-header .psz-brand-row .brand{color:#d1fae5!important}
+header.psz-support-header .psz-brand-row .brand{color:#d1fae5!important}
 @media(max-width:600px){
   .psz-brand-row{gap:8px!important}
   .psz-brand-row .brand{font-size:11px!important;letter-spacing:1.4px!important}
