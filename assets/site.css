@@ -22,7 +22,7 @@ button.btn{display:flex;width:100%;min-height:46px;margin-top:8px;padding:13px 1
 
 /* Shared top row: brand and language selector stay on one baseline on every page. */
 .psz-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;margin:0 0 16px;direction:ltr}
-.psz-brand-row .brand{display:block;margin:0;min-width:0}
+.psz-brand-row .brand{display:block;margin:0;min-width:0;font-size:12px!important;font-weight:800!important;letter-spacing:1.8px!important}
 .psz-brand-row .psz-language-select{position:static!important;inset:auto!important;flex:0 0 auto;height:38px!important;min-height:38px!important;padding:8px 34px 8px 13px!important;font:700 13px/20px Arial,Helvetica,sans-serif!important;border-radius:999px!important}
 [dir=rtl] .psz-brand-row{flex-direction:row-reverse}
 [dir=rtl] .psz-brand-row .psz-language-select{direction:rtl;text-align:right}
