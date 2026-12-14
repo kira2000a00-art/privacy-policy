@@ -1,15 +1,35 @@
 const { test, expect } = require("@playwright/test");
 
 const pages = [
-  { name: "Privacy Policy", url: "https://kira2000a00-art.github.io/privacy-policy/" },
-  { name: "Support", url: "https://kira2000a00-art.github.io/privacy-policy/support/" },
-  { name: "Terms of Service", url: "https://kira2000a00-art.github.io/privacy-policy/terms-of-service.html" },
-  { name: "Account Deletion", url: "https://kira2000a00-art.github.io/delete-account/" }
+  {
+    name: "Privacy Policy",
+    url: "https://kira2000a00-art.github.io/privacy-policy/",
+    heading: () => ".header-copy.active h1",
+    content: language => `.language#content-${language}`
+  },
+  {
+    name: "Support",
+    url: "https://kira2000a00-art.github.io/privacy-policy/support/",
+    heading: () => "#support-title",
+    content: language => `.panel#${language}`
+  },
+  {
+    name: "Terms of Service",
+    url: "https://kira2000a00-art.github.io/privacy-policy/terms-of-service.html",
+    heading: () => "#page-title",
+    content: language => `.language#content-${language}`
+  },
+  {
+    name: "Account Deletion",
+    url: "https://kira2000a00-art.github.io/delete-account/",
+    heading: () => "#t0",
+    content: () => ".wrap"
+  }
 ];
 const languages = ["en", "ru", "uk", "de", "zh", "ar"];
 
 for (const pageInfo of pages) {
-  test(`${pageInfo.name}: all languages, direction and responsive layout`, async ({ page }, testInfo) => {
+  test(`${pageInfo.name}: localized content, direction and responsive layout`, async ({ page }, testInfo) => {
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
 
@@ -24,8 +44,7 @@ for (const pageInfo of pages) {
 
     const brandRow = page.locator(".psz-brand-row");
     await expect(brandRow).toBeVisible();
-    const brand = brandRow.locator(".brand");
-    await expect(brand).toBeVisible();
+    await expect(brandRow.locator(".brand")).toBeVisible();
 
     for (const language of languages) {
       await selector.selectOption(language);
@@ -39,6 +58,16 @@ for (const pageInfo of pages) {
 
       const selectorCount = await page.locator("select.psz-language-select").count();
       expect(selectorCount, "Language selector must not be duplicated after switching").toBe(1);
+
+      const heading = page.locator(pageInfo.heading(language));
+      await expect(heading, `Localized page heading must be visible for ${language}`).toBeVisible();
+      const headingText = (await heading.innerText()).trim();
+      expect(headingText.length, `Localized page heading must not be empty for ${language}`).toBeGreaterThan(0);
+
+      const activeContent = page.locator(pageInfo.content(language));
+      await expect(activeContent, `The ${language} content panel must be visible`).toBeVisible();
+      const visibleText = (await activeContent.innerText()).trim();
+      expect(visibleText.length, `The ${language} content panel must contain text`).toBeGreaterThan(80);
 
       const layout = await page.evaluate(() => {
         const row = document.querySelector(".psz-brand-row");
@@ -68,13 +97,13 @@ for (const pageInfo of pages) {
       } else {
         expect(layout.selectRight, "LTR selector should be on the right side of the brand row").toBeGreaterThan(layout.brandRight);
       }
+
+      await page.screenshot({
+        path: testInfo.outputPath(`${testInfo.project.name}-${pageInfo.name.toLowerCase().replace(/[^a-z]+/g, "-")}-${language}.png`),
+        fullPage: false
+      });
     }
 
     expect(pageErrors, "No uncaught JavaScript errors").toEqual([]);
-
-    await page.screenshot({
-      path: testInfo.outputPath(`${testInfo.project.name}-${pageInfo.name.toLowerCase().replace(/[^a-z]+/g, "-")}.png`),
-      fullPage: true
-    });
   });
 }
