@@ -234,6 +234,10 @@ li { margin: 7px 0; }
 
 .header-copy { display: none; }
 
+/* The select-based language switcher activates one translation with the .active class. */
+.header-copy.active, .language.active { display: block; }
+.footer-copy.active { display: inline; }
+
 #lang-en:checked ~ .header .copy-en,
 
 #lang-ru:checked ~ .header .copy-ru,
