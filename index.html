@@ -78,7 +78,7 @@ body {
 
 }
 
-.header { margin-bottom: 18px; }
+.header { margin-bottom: 18px; position: relative; padding-top: 64px; }
 
 .brand {
 
@@ -236,6 +236,9 @@ li { margin: 7px 0; }
 
 /* The select-based language switcher activates one translation with the .active class. */
 .header-copy.active, .language.active { display: block; }
+
+.language-select { position:absolute; top:18px; right:20px; appearance:none; -webkit-appearance:none; border:1px solid var(--border); border-radius:999px; background:#fff; color:var(--text); padding:9px 14px; min-width:86px; font-size:13px; font-weight:700; cursor:pointer; }
+.language-select:focus-visible { outline:3px solid #9bc9aa; outline-offset:3px; }
 .footer-copy.active { display: inline; }
 
 #lang-en:checked ~ .header .copy-en,
@@ -399,9 +402,8 @@ footer {
 
 </div>
 
-<label class="language-label" for="language">Language / Язык / Мова</label>
-<select class="language-select" id="language" aria-label="Language">
-<option value="en">English</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="ar">العربية</option>
+<select class="language-select" id="language" aria-label="Choose language" title="Choose language">
+<option value="en">🌐 EN</option><option value="ru">🌐 RU</option><option value="uk">🌐 UK</option><option value="de">🌐 DE</option><option value="zh">🌐 ZH</option><option value="ar">🌐 AR</option>
 </select>
 </header>
 
