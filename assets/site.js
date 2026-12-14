@@ -21,6 +21,8 @@
   });
   document.querySelectorAll(".psz-i18n").forEach(node=>node.classList.toggle("active",node.getAttribute("data-psz-lang")===lang));
   document.querySelectorAll(".psz-language-select").forEach(node=>{node.setAttribute("aria-label",languageNames[lang]);node.setAttribute("title",languageNames[lang]);});
+  const heading=document.querySelector(".header-copy.active h1,#support-title,#page-title,#t0");
+  if(heading)document.title=heading.textContent.trim()+" — Plague-Strike Zombie";
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",update);else update();
  document.addEventListener("change",e=>{if(e.target&&e.target.matches("#language,#ls"))update();});
