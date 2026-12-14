@@ -5,7 +5,7 @@
 .psz-button:hover,.psz-nav a:hover,.links a.psz-button:hover,.footer-links a.psz-button:hover,.footer a.psz-button:hover,.btn:hover{background:var(--psz-green-hover)!important;border-color:var(--psz-green-hover)!important;box-shadow:0 6px 16px rgba(25,91,55,.22);transform:translateY(-1px)}
 .psz-button:focus-visible,.psz-nav a:focus-visible,.links a.psz-button:focus-visible,.footer-links a.psz-button:focus-visible,.footer a.psz-button:focus-visible,.btn:focus-visible{outline:3px solid #9bc9aa;outline-offset:3px}
 .psz-i18n{display:none}.psz-i18n.active{display:inline}
-.psz-nav a[aria-current=page]{background:var(--psz-green-hover);border-color:var(--psz-green-hover)}
+button.btn:hover{background:var(--psz-green-hover)!important;border-color:var(--psz-green-hover)!important;box-shadow:0 6px 16px rgba(25,91,55,.22);transform:translateY(-1px)}
 button.btn{display:flex;width:100%;min-height:46px;margin-top:8px;padding:13px 18px;border:1px solid var(--psz-green);border-radius:999px;background:var(--psz-green);color:#fff;box-shadow:0 4px 12px rgba(36,122,75,.18);font:700 15px/1.2 Arial,Helvetica,sans-serif}
 @media(max-width:600px){.psz-nav{gap:8px;margin:8px auto 14px;padding:0 12px}.psz-button,.psz-nav a,.links a.psz-button,.footer-links a.psz-button,.footer a.psz-button{min-height:38px;padding:9px 14px;font-size:13px}}
 [dir=rtl] .psz-nav{direction:rtl}
