@@ -36,7 +36,6 @@ li{margin:6px 0}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:14px}
 @media(max-width:600px){main{margin:12px auto}.panel{padding:19px}header{padding:16px 19px 19px!important}h1{font-size:27px}}
 
-[dir="rtl"] .language-select{right:auto!important;left:18px!important;direction:rtl}
 [dir="rtl"] header .brand,[dir="rtl"] header h1,[dir="rtl"] header .muted,[dir="rtl"] header .notice{text-align:right}
 
 </style>
@@ -172,8 +171,6 @@ function setSupportLanguage(code){
  document.documentElement.lang=lang==="zh"?"zh-CN":lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  const languageButton=document.getElementById("language");
- languageButton.style.left=lang==="ar"?"18px":"auto";
- languageButton.style.right=lang==="ar"?"auto":"18px";
  languageButton.style.direction=lang==="ar"?"rtl":"ltr";
  document.getElementById("support-title").textContent=d.title;
  document.getElementById("support-subtitle").textContent=d.sub;
