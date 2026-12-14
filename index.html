@@ -1269,6 +1269,13 @@ footer {
 
 </main>
 
+<script src="https://kira2000a00-art.github.io/privacy-policy/assets/language.js"></script>
+<script>
+PSZLanguage.bindRadios("language", ["en","ru","uk","de","zh","ar"], function (lang) {
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+});
+</script>
 </body>
 
 </html>
