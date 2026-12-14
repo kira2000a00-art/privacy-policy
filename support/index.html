@@ -13,7 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Arial,Helvetica,sans-serif}
 main{max-width:850px;margin:28px auto;padding:0 16px 40px}
 header,.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;margin-bottom:16px}
-header{position:relative;padding-top:68px;background:linear-gradient(135deg,#174d36,#247a4b);border:0;color:#fff;box-shadow:0 10px 26px rgba(23,77,54,.16)}
+header{position:relative;padding-top:26px;background:linear-gradient(135deg,#174d36,#247a4b);border:0;color:#fff;box-shadow:0 10px 26px rgba(23,77,54,.16)}
 header .brand{color:#d1fae5}
 header h1{color:#fff}
 header .muted{color:#e5f4ea}
@@ -37,7 +37,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:14px}
 @media(max-width:600px){main{margin:12px auto}.panel,header{padding:19px}h1{font-size:27px}}
 
 [dir="rtl"] .language-select{right:auto!important;left:18px!important;direction:rtl}
-@media(max-width:600px){header{padding:68px 19px 19px!important}}
+@media(max-width:600px){header{padding:19px!important}}
 [dir="rtl"] header .brand,[dir="rtl"] header h1,[dir="rtl"] header .muted,[dir="rtl"] header .notice{text-align:right}
 
 </style>
@@ -47,7 +47,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:14px}
 <body>
 <main>
 <header>
-<div class="brand">PLAGUE-STRIKE ZOMBIE</div>
+<div class="psz-brand-row"><div class="brand">PLAGUE-STRIKE ZOMBIE</div><select id="language" class="language-select psz-language-select" aria-label="Choose language" title="Choose language"><option value="en">🌐 English</option><option value="ru">🌐 Русский</option><option value="uk">🌐 Українська</option><option value="de">🌐 Deutsch</option><option value="zh">🌐 中文</option><option value="ar">🌐 العربية</option></select></div>
 <h1 id="support-title">Support</h1>
 <p class="muted" id="support-subtitle">Official support contact for Plague-Strike Zombie.</p>
 <div class="notice"><strong id="notice-title">Pre-release notice:</strong> <span id="notice-text">The game and its online support systems are still in preparation. This page currently provides an email contact; it does not represent a live ticketing system or guarantee a response time.</span></div>
