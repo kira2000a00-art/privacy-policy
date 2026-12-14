@@ -72,9 +72,16 @@ for (const pageInfo of pages) {
       if (pageInfo.name === "Account Deletion") {
         for (let index = 0; index < 18; index++) {
           const textNode = page.locator(`#t${index}`);
-          await expect(textNode, `Account Deletion text node t${index} must be visible in ${language}`).toBeVisible();
-          const textValue = (await textNode.innerText()).trim();
+          await expect(textNode, `Account Deletion text node t${index} must exist in ${language}`).toHaveCount(1);
+          const textValue = (await textNode.textContent() || "").trim();
           expect(textValue.length, `Account Deletion text node t${index} must be translated in ${language}`).toBeGreaterThan(0);
+          const isInsideClosedDetails = await textNode.evaluate(element => {
+            const details = element.closest("details");
+            return Boolean(details && !details.open);
+          });
+          if (!isInsideClosedDetails) {
+            await expect(textNode, `Account Deletion text node t${index} must be visible when its section is open in ${language}`).toBeVisible();
+          }
         }
         for (const fieldId of ["fn", "fi"]) {
           const placeholder = await page.locator(`#${fieldId}`).getAttribute("placeholder");
