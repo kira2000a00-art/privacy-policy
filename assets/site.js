@@ -6,7 +6,7 @@
   ru:["Поддержка","Политика конфиденциальности","Пользовательское соглашение","Удаление аккаунта","Plague-Strike Zombie · Предрелизный проект пользовательского соглашения"],
   uk:["Підтримка","Політика конфіденційності","Умови користування","Видалення акаунта","Plague-Strike Zombie · Передрелізний проєкт умов користування"],
   de:["Support","Datenschutzerklärung","Nutzungsbedingungen","Kontolöschung","Plague-Strike Zombie · Vorläufiger Entwurf der Nutzungsbedingungen"],
-  zh:["支持","隐私政策","服务条款","删除账户","Plague-Strike Zombie · 服务条款预发布草案"],
+  zh:["客户支持","隐私政策","服务条款","账号删除","Plague-Strike Zombie · 服务条款预发布草案"],
   ar:["الدعم","سياسة الخصوصية","شروط الخدمة","حذف الحساب","Plague-Strike Zombie · مسودة شروط الخدمة قبل الإطلاق"]
  };
  const languageNames={en:"Choose language",ru:"Выбрать язык",uk:"Вибрати мову",de:"Sprache auswählen",zh:"选择语言",ar:"اختر اللغة"};
