@@ -72,7 +72,7 @@ for (const pageInfo of pages) {
       if (pageInfo.name === "Privacy Policy") {
         await expect(activeContent.locator("h2"), "All six translations must contain the same 13 policy sections").toHaveCount(13);
         const headingNumbers = await activeContent.locator("h2").evaluateAll(nodes =>
-          nodes.map(node => Number((node.textContent || "").trim().match(/^(\\d+)\\./)?.[1] || 0))
+          nodes.map(node => Number((node.textContent || "").trim().match(/^(\d+)\./)?.[1] || 0))
         );
         expect(headingNumbers, `Privacy Policy section numbering must be in order in ${language}`).toEqual(
           Array.from({ length: 13 }, (_, index) => index + 1)
