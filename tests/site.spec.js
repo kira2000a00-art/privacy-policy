@@ -188,6 +188,25 @@ for (const pageInfo of pages) {
   });
 }
 
+test("Selected language is shared across all project pages", async ({ page }) => {
+  const pages = [
+    "https://kira2000a00-art.github.io/privacy-policy/",
+    "https://kira2000a00-art.github.io/privacy-policy/support/",
+    "https://kira2000a00-art.github.io/privacy-policy/terms-of-service.html",
+    "https://kira2000a00-art.github.io/delete-account/"
+  ];
+  await page.goto(pages[0], { waitUntil: "networkidle" });
+  await page.locator("select.psz-language-select").selectOption("ar");
+  for (const url of pages) {
+    await page.goto(url, { waitUntil: "networkidle" });
+    const selector = page.locator("select.psz-language-select");
+    await expect(selector, `One language selector must exist on ${url}`).toHaveCount(1);
+    await expect(selector).toHaveValue("ar");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  }
+});
+
 test("Cross-page navigation targets and support email are valid", async ({ page, request }) => {
   const internalBase = "https://kira2000a00-art.github.io/";
   const expectedPages = [
