@@ -44,7 +44,7 @@ const navigationIndexes = {
 const navigationAriaLabels = {
   en: "Site navigation",
   ru: "Навигация по сайту",
-  uk: "Навігация сайтом",
+  uk: "Навігація сайтом",
   de: "Seitennavigation",
   zh: "网站导航",
   ar: "التنقل في الموقع"
@@ -118,7 +118,7 @@ for (const pageInfo of pages) {
 
       if (pageInfo.name === "Privacy Policy") {
         await expect(activeContent.locator("h2"), "All six translations must contain the same 13 policy sections").toHaveCount(13);
-        await expect(activeContent.locator("p"), "Privacy Policy paragraph structure must match across languages").toHaveCount(38);
+        await expect(activeContent.locator("p"), "Privacy Policy paragraph structure must match across languages").toHaveCount(39);
         await expect(activeContent.locator("a"), "Privacy Policy reference links must be present").toHaveCount(4);
         const headingNumbers = await activeContent.locator("h2").evaluateAll(nodes =>
           nodes.map(node => Number((node.textContent || "").trim().match(/^(\d+)\./)?.[1] || 0))
