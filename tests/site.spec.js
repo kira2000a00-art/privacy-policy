@@ -126,7 +126,8 @@ for (const pageInfo of pages) {
         expect(headingNumbers, `Privacy Policy section numbering must be in order in ${language}`).toEqual(
           Array.from({ length: 13 }, (_, index) => index + 1)
         );
-        const lists = activeContent.locator("ul");        const moderationDisclosure = await activeContent.innerText();
+        const lists = activeContent.locator("ul");
+        const moderationDisclosure = await activeContent.innerText();
         const moderationMarkers = {
           en: "not automatically shared with the game operator",
           ru: "автоматически не передаются оператору игры",
