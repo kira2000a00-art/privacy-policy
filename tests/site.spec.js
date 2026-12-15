@@ -139,6 +139,18 @@ for (const pageInfo of pages) {
             await expect(textNode, `Account Deletion text node t${index} must be visible when its section is open in ${language}`).toBeVisible();
           }
         }
+        const deletionNotice = (await page.locator("#t7").textContent() || "").trim();
+        const deletionNoticeMarkers = {
+          en: "does not itself erase account data or revoke active sessions",
+          ru: "не удаляет данные аккаунта и не отзывает активные сессии",
+          uk: "не видаляє дані акаунта й не відкликає активні сесії",
+          de: "löscht weder Kontodaten noch widerruft es aktive Sitzungen",
+          zh: "不会删除账号数据，也不会撤销活动会话",
+          ar: "لا يحذف بيانات الحساب بحد ذاته ولا يلغي الجلسات النشطة"
+        };
+        expect(deletionNotice, `Deletion notice must explain manual handling and session/data effects in ${language}`)
+          .toContain(deletionNoticeMarkers[language]);
+
         for (const fieldId of ["fn", "fi"]) {
           const placeholder = await page.locator(`#${fieldId}`).getAttribute("placeholder");
           expect((placeholder || "").trim().length, `Localized placeholder ${fieldId} in ${language}`).toBeGreaterThan(0);
