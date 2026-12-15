@@ -26,86 +26,16 @@
     try { localStorage.setItem(STORAGE_KEY, code); } catch (_) {}
   }
 
-  var NAVIGATION_LABELS = {
-    en: {
-      "0": "Support",
-      "1": "Privacy Policy",
-      "2": "Terms of Service",
-      "3": "Account Deletion",
-      "4": "Plague-Strike Zombie · Pre-release Terms of Service Draft"
-    },
-    ru: {
-      "0": "Поддержка",
-      "1": "Политика конфиденциальности",
-      "2": "Пользовательское соглашение",
-      "3": "Удаление аккаунта",
-      "4": "Plague-Strike Zombie · Предрелизный проект пользовательского соглашения"
-    },
-    uk: {
-      "0": "Підтримка",
-      "1": "Політика конфіденційності",
-      "2": "Умови користування",
-      "3": "Видалення акаунта",
-      "4": "Plague-Strike Zombie · Передрелізний проєкт умов користування"
-    },
-    de: {
-      "0": "Support",
-      "1": "Datenschutzerklärung",
-      "2": "Nutzungsbedingungen",
-      "3": "Kontolöschung",
-      "4": "Plague-Strike Zombie · Entwurf der Nutzungsbedingungen vor Veröffentlichung"
-    },
-    zh: {
-      "0": "支持",
-      "1": "隐私政策",
-      "2": "服务条款",
-      "3": "删除账户",
-      "4": "Plague-Strike Zombie · 发布前服务条款草案"
-    },
-    ar: {
-      "0": "الدعم",
-      "1": "سياسة الخصوصية",
-      "2": "شروط الخدمة",
-      "3": "حذف الحساب",
-      "4": "Plague-Strike Zombie · مسودة شروط الخدمة قبل الإطلاق"
-    }
-  };
-
-  var NAVIGATION_ARIA_LABELS = {
-    en: "Site navigation",
-    ru: "Навигация по сайту",
-    uk: "Навігація сайтом",
-    de: "Seitennavigation",
-    zh: "网站导航",
-    ar: "التنقل في الموقع"
-  };
-
-  function applySiteNavigation(code) {
-    var lang = NAVIGATION_LABELS[code] ? code : "en";
-    var labels = NAVIGATION_LABELS[lang];
-    document.querySelectorAll("[data-psz-label]").forEach(function (element) {
-      var key = element.getAttribute("data-psz-label");
-      if (Object.prototype.hasOwnProperty.call(labels, key)) {
-        element.textContent = labels[key];
-      }
-    });
-    document.querySelectorAll(".psz-site-footer[aria-label]").forEach(function (element) {
-      element.setAttribute("aria-label", NAVIGATION_ARIA_LABELS[lang]);
-    });
-  }
-
   function bindSelect(selectId, available, onChange) {
     var select = document.getElementById(selectId);
     if (!select) return;
     var allowed = available || SUPPORTED;
     var initial = choose(allowed);
     select.value = initial;
-    applySiteNavigation(initial);
     if (typeof onChange === "function") onChange(initial);
     select.addEventListener("change", function () {
       var code = allowed.indexOf(select.value) !== -1 ? select.value : "en";
       save(code);
-      applySiteNavigation(code);
       if (typeof onChange === "function") onChange(code);
     });
   }
@@ -133,7 +63,6 @@
     choose: choose,
     save: save,
     bindSelect: bindSelect,
-    bindRadios: bindRadios,
-    applySiteNavigation: applySiteNavigation
+    bindRadios: bindRadios
   };
 })();
