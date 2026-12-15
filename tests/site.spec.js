@@ -32,7 +32,7 @@ const navigationLabels = {
   ru: ["Поддержка", "Политика конфиденциальности", "Пользовательское соглашение", "Удаление аккаунта"],
   uk: ["Підтримка", "Політика конфіденційності", "Умови користування", "Видалення акаунта"],
   de: ["Support", "Datenschutzerklärung", "Nutzungsbedingungen", "Kontolöschung"],
-  zh: ["客户支持", "隐私政策", "服务条款", "账号删除"],
+  zh: ["支持", "隐私政策", "服务条款", "删除账户"],
   ar: ["الدعم", "سياسة الخصوصية", "شروط الخدمة", "حذف الحساب"]
 };
 const navigationIndexes = {
@@ -42,12 +42,12 @@ const navigationIndexes = {
   "Account Deletion": [0, 1, 2]
 };
 const navigationAriaLabels = {
-  en: "Site links",
-  ru: "Ссылки сайта",
-  uk: "Посилання сайту",
-  de: "Seitenlinks",
-  zh: "网站链接",
-  ar: "روابط الموقع"
+  en: "Site navigation",
+  ru: "Навигация по сайту",
+  uk: "Навігация сайтом",
+  de: "Seitennavigation",
+  zh: "网站导航",
+  ar: "التنقل في الموقع"
 };
 
 for (const pageInfo of pages) {
