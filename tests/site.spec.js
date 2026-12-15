@@ -86,7 +86,9 @@ for (const pageInfo of pages) {
         expect(headingNumbers, `Privacy Policy section numbering must be in order in ${language}`).toEqual(
           Array.from({ length: 13 }, (_, index) => index + 1)
         );
-        const lists = activeContent.locator("ul");        const securityDisclosure = (await lists.nth(0).locator("li").nth(5).textContent() || "").trim();
+        const lists = activeContent.locator("ul");
+        await expect(lists, "The policy must use the same three semantic lists in every language").toHaveCount(3);
+        const securityDisclosure = (await lists.nth(0).locator("li").nth(5).textContent() || "").trim();
         const securityMarkers = {
           en: "the raw session tokens are not stored in the database",
           ru: "сами токены в базе данных не хранятся",
@@ -97,8 +99,16 @@ for (const pageInfo of pages) {
         };
         expect(securityDisclosure, `Session-token handling must be disclosed in ${language}`)
           .toContain(securityMarkers[language]);
-
-        await expect(lists, "The policy must use the same three semantic lists in every language").toHaveCount(3);
+        const challengeMarkers = {
+          en: "nonce values, hashed challenge tokens, session-binding hashes and expiry/consumption metadata",
+          ru: "значения nonce, хеши challenge-токенов, хеши привязки к сессии и метаданные об истечении срока действия и использовании",
+          uk: "значення nonce, хеші challenge-токенів, хеші прив’язки до сесії та метадані про завершення строку дії й використання",
+          de: "Nonce-Werten, Hashwerten von Challenge-Tokens, Sitzungsbindungs-Hashes sowie Ablauf- und Verbrauchsmetadaten",
+          zh: "nonce 值、挑战令牌哈希值、会话绑定哈希值以及过期/使用状态元数据",
+          ar: "قيم nonce وقيم التجزئة لرموز التحدي وقيم التجزئة لربط الجلسة وبيانات انتهاء الصلاحية والاستهلاك"
+        };
+        expect(securityDisclosure, `Authentication challenge data must be disclosed in ${language}`)
+          .toContain(challengeMarkers[language]);
         const expectedItems = [7, 5, 9];
         for (let index = 0; index < expectedItems.length; index++) {
           await expect(
