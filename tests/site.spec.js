@@ -69,6 +69,19 @@ for (const pageInfo of pages) {
       const visibleText = (await activeContent.innerText()).trim();
       expect(visibleText.length, `The ${language} content panel must contain text`).toBeGreaterThan(80);
 
+      if (pageInfo.name === "Privacy Policy") {
+        await expect(activeContent.locator("h2"), "All six translations must contain the same 13 policy sections").toHaveCount(13);
+        const lists = activeContent.locator("ul");
+        await expect(lists, "The policy must use the same three semantic lists in every language").toHaveCount(3);
+        const expectedItems = [7, 5, 9];
+        for (let index = 0; index < expectedItems.length; index++) {
+          await expect(
+            lists.nth(index).locator("li"),
+            `Privacy Policy list ${index + 1} must have matching content structure in ${language}`
+          ).toHaveCount(expectedItems[index]);
+        }
+      }
+
       if (pageInfo.name === "Account Deletion") {
         for (let index = 0; index < 18; index++) {
           const textNode = page.locator(`#t${index}`);
