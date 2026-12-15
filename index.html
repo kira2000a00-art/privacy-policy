@@ -435,7 +435,7 @@ footer {
 
 <ul>
 
-<li><strong>Account information:</strong> PlayerID, the Steam account identifier (SteamID64), account-linking status and nickname, where these features are implemented.</li>
+<li><strong>Account information:</strong> the canonical PSZ PlayerID; identifiers supplied by enabled sign-in providers (such as SteamID64, Apple subject identifier and Google subject identifier); linked-provider status; and in-game nickname, where applicable.</li>
 
 <li><strong>Gameplay information:</strong> match participation, game modes, teams, player roles, match results, statistics, ranks, progression and unlocks.</li>
 
@@ -471,7 +471,7 @@ footer {
 
 </ul>
 
-<p>The current design direction is to use one shared game PlayerID associated with a Steam account identity across supported devices, subject to technical compatibility and platform and store requirements. The final sign-in and account-linking process will be confirmed before launch.</p>
+<p>The current technical proposal is to use one canonical PSZ PlayerID. Proposed sign-in methods are Steam on PC, Sign in with Apple on iOS and Google sign-in on Android; players may explicitly link supported provider identities to the same PSZ account. This proposal remains subject to platform and store requirements and final product approval. The final sign-in and account-linking process will be confirmed before launch.</p>
 
 <p>These are planned integrations. The final published policy will identify the services actually integrated and the data exchanged with each service.</p>
 
@@ -601,7 +601,7 @@ footer {
 
 <ul>
 
-<li><strong>Данные аккаунта:</strong> PlayerID, идентификатор аккаунта Steam (SteamID64), состояние привязки аккаунта и никнейм, если эти функции будут реализованы.</li>
+<li><strong>Данные аккаунта:</strong> канонический PlayerID PSZ; идентификаторы, получаемые от включённых провайдеров входа (например, SteamID64, идентификатор субъекта Apple и идентификатор субъекта Google); сведения о привязанных провайдерах и игровой никнейм, если применимо.</li>
 
 <li><strong>Игровые данные:</strong> участие в матчах, режимы, команды, роли игроков, результаты, статистику, ранги, прогресс и разблокировки.</li>
 
@@ -637,7 +637,7 @@ footer {
 
 </ul>
 
-<p>Текущее направление разработки — единый игровой PlayerID, связанный с идентификатором аккаунта Steam на поддерживаемых устройствах, если это будет совместимо с техническими возможностями и требованиями платформ и магазинов. Окончательный порядок входа и привязки аккаунта будет подтверждён до запуска.</p>
+<p>Текущее техническое предложение — использовать единый канонический PlayerID PSZ. Предлагаемые способы входа: Steam на ПК, Sign in with Apple на iOS и вход через Google на Android; игрок сможет явно привязать поддерживаемые идентификаторы провайдеров к одному аккаунту PSZ. Это предложение ещё подлежит утверждению с учётом требований платформ и магазинов и окончательного продуктового решения. Окончательный порядок входа и привязки аккаунта будет подтверждён до запуска.</p>
 
 <p>Это планируемые интеграции. В окончательной политике будут указаны фактически подключённые сервисы и данные, передаваемые каждому из них.</p>
 
@@ -767,7 +767,7 @@ footer {
 
 <ul>
 
-<li><strong>Дані акаунта:</strong> PlayerID, ідентифікатор акаунта Steam (SteamID64), стан прив’язування акаунта та нікнейм, якщо ці функції буде реалізовано.</li>
+<li><strong>Дані акаунта:</strong> канонічний PlayerID PSZ; ідентифікатори, отримані від увімкнених провайдерів входу (наприклад, SteamID64, ідентифікатор суб’єкта Apple та ідентифікатор суб’єкта Google); відомості про прив’язаних провайдерів та ігровий нікнейм, якщо це застосовно.</li>
 
 <li><strong>Ігрові дані:</strong> участь у матчах, режими, команди, ролі гравців, результати, статистику, ранги, прогрес і розблокування.</li>
 
@@ -789,7 +789,7 @@ footer {
 
 <p>До запланованої онлайн-архітектури входять Steamworks, Epic Online Services (EOS), власні Backend-сервіси гри, виділені сервери та платформні інтеграції для Windows, Android і iOS.</p>
 
-<p>Поточний напрям розробки — єдиний ігровий PlayerID, пов’язаний з ідентифікатором акаунта Steam на підтримуваних пристроях, якщо це буде сумісним із технічними можливостями та вимогами платформ і магазинів. Остаточний порядок входу та прив’язування акаунта буде підтверджено до запуску.</p>
+<p>Поточна технічна пропозиція — використовувати єдиний канонічний PlayerID PSZ. Запропоновані способи входу: Steam на ПК, Sign in with Apple на iOS та вхід через Google на Android; гравець зможе явно прив’язати підтримувані ідентифікатори провайдерів до одного акаунта PSZ. Ця пропозиція ще має бути затверджена з урахуванням вимог платформ і магазинів та остаточного продуктового рішення. Остаточний порядок входу й прив’язування акаунта буде підтверджено до запуску.</p>
 
 <p>Це заплановані інтеграції. У фінальній політиці буде зазначено фактично підключені сервіси та дані, що передаються кожному з них.</p>
 
@@ -897,7 +897,7 @@ footer {
 
 <ul>
 
-<li><strong>Kontodaten:</strong> PlayerID, die Steam-Konto-ID (SteamID64), den Verknüpfungsstatus und den Nickname, sofern diese Funktionen implementiert werden.</li>
+<li><strong>Kontodaten:</strong> die kanonische PSZ-PlayerID; Kennungen aktivierter Anmeldeanbieter (z. B. SteamID64 sowie Apple- und Google-Subjektkennungen); den Status verknüpfter Anbieter und gegebenenfalls den Spielernamen.</li>
 
 <li><strong>Spieldaten:</strong> Match-Teilnahme, Spielmodi, Teams, Rollen, Ergebnisse, Statistiken, Ränge, Fortschritt und freigeschaltete Inhalte.</li>
 
@@ -919,7 +919,7 @@ footer {
 
 <p>Die geplante Architektur umfasst Steamworks, Epic Online Services (EOS), eigene Backend-Dienste, dedizierte Server und Plattformintegrationen für Windows, Android und iOS.</p>
 
-<p>Die aktuelle Entwicklungsrichtung sieht eine gemeinsame Spiel-PlayerID vor, die auf unterstützten Geräten mit einer Steam-Kontoidentität verknüpft wird, sofern dies technisch sowie mit den Anforderungen der Plattformen und Stores vereinbar ist. Das endgültige Anmelde- und Kontoverknüpfungsverfahren wird vor dem Start bestätigt.</p>
+<p>Der aktuelle technische Vorschlag sieht eine kanonische PSZ-PlayerID vor. Als Anmeldemethoden sind Steam auf dem PC, „Mit Apple anmelden“ auf iOS und die Google-Anmeldung auf Android vorgesehen; Spieler können unterstützte Anbieteridentitäten ausdrücklich mit demselben PSZ-Konto verknüpfen. Dieser Vorschlag steht unter dem Vorbehalt der Plattform- und Store-Anforderungen sowie der endgültigen Produktfreigabe. Das endgültige Anmelde- und Verknüpfungsverfahren wird vor dem Start bestätigt.</p>
 
 <p>Dies sind geplante Integrationen. Die endgültige Erklärung nennt die tatsächlich integrierten Dienste und die jeweils übermittelten Daten.</p>
 
@@ -1027,7 +1027,7 @@ footer {
 
 <ul>
 
-<li><strong>账户信息：</strong>PlayerID、Steam 账户标识符（SteamID64）、账户关联状态和昵称（如这些功能已实现）。</li>
+<li><strong>账户信息：</strong>规范的 PSZ PlayerID；已启用登录提供商提供的标识符（例如 SteamID64、Apple subject 标识符和 Google subject 标识符）；已关联提供商的状态，以及适用情况下的游戏昵称。</li>
 
 <li><strong>游戏信息：</strong>比赛参与情况、游戏模式、队伍、角色、比赛结果、统计数据、等级、进度和已解锁内容。</li>
 
@@ -1049,7 +1049,7 @@ footer {
 
 <p>计划中的在线架构包括 Steamworks、Epic Online Services（EOS）、游戏自有后端服务、专用游戏服务器，以及 Windows、Android 和 iOS 平台集成。</p>
 
-<p>目前的设计方向是在受支持的设备上使用统一的游戏 PlayerID，并将其与 Steam 账户身份关联，但前提是技术兼容性以及平台和应用商店的要求允许这样做。最终的登录和账户关联流程将在上线前确认。</p>
+<p>目前的技术提案是使用一个规范的 PSZ PlayerID。拟议的登录方式为：PC 使用 Steam、iOS 使用 Apple 登录、Android 使用 Google 登录；玩家可以明确将受支持的提供商身份关联到同一个 PSZ 账号。该提案仍须符合平台和应用商店要求，并等待最终产品决策批准。最终登录和账号关联流程将在上线前确认。</p>
 
 <p>这些属于计划中的集成。最终政策将列明实际集成的服务及向其传输的数据。</p>
 
@@ -1157,7 +1157,7 @@ footer {
 
 <ul>
 
-<li><strong>بيانات الحساب:</strong> PlayerID ومعرّف حساب Steam (SteamID64) وحالة ربط الحساب والاسم المستعار، إذا تم تنفيذ هذه الميزات.</li>
+<li><strong>بيانات الحساب:</strong> معرّف PSZ الموحد؛ والمعرّفات التي يقدمها موفرو تسجيل الدخول المفعّلون (مثل SteamID64 ومعرّف الموضوع لدى Apple ومعرّف الموضوع لدى Google)؛ وحالة موفري الهوية المرتبطين واسم اللاعب داخل اللعبة، عند الاقتضاء.</li>
 
 <li><strong>بيانات اللعب:</strong> المشاركة في المباريات، وأنماط اللعب، والفرق، والأدوار، والنتائج، والإحصاءات، والرتب والتقدم والعناصر التي تم فتحها.</li>
 
@@ -1179,7 +1179,7 @@ footer {
 
 <p>تشمل البنية المخطط لها Steamworks وEpic Online Services (EOS) وخدمات Backend الخاصة باللعبة وخوادم اللعب المخصصة والتكاملات الخاصة بمنصات Windows وAndroid وiOS.</p>
 
-<p>يتمثل التوجه الحالي للتطوير في استخدام PlayerID موحد للعبة وربطه بهوية حساب Steam على الأجهزة المدعومة، إذا كان ذلك متوافقاً مع الإمكانات التقنية ومتطلبات المنصات والمتاجر. وسيتم تأكيد طريقة تسجيل الدخول وربط الحساب النهائية قبل الإطلاق.</p>
+<p>يقترح التوجه التقني الحالي استخدام معرّف PSZ موحد وأساسي. وتشمل طرق تسجيل الدخول المقترحة Steam على الكمبيوتر، وتسجيل الدخول باستخدام Apple على iOS، وتسجيل الدخول باستخدام Google على Android؛ ويمكن للاعب ربط هويات موفري الخدمة المدعومين صراحةً بحساب PSZ نفسه. ويظل هذا الاقتراح خاضعاً لمتطلبات المنصات والمتاجر والموافقة النهائية على المنتج. وسيتم تأكيد إجراءات تسجيل الدخول وربط الحساب النهائية قبل الإطلاق.</p>
 
 <p>هذه تكاملات مخطط لها. وستحدد السياسة النهائية الخدمات المدمجة فعلياً والبيانات المرسلة إليها.</p>
 
