@@ -86,7 +86,18 @@ for (const pageInfo of pages) {
         expect(headingNumbers, `Privacy Policy section numbering must be in order in ${language}`).toEqual(
           Array.from({ length: 13 }, (_, index) => index + 1)
         );
-        const lists = activeContent.locator("ul");
+        const lists = activeContent.locator("ul");        const securityDisclosure = (await lists.nth(0).locator("li").nth(5).textContent() || "").trim();
+        const securityMarkers = {
+          en: "the raw session tokens are not stored in the database",
+          ru: "сами токены в базе данных не хранятся",
+          uk: "самі токени в базі даних не зберігаються",
+          de: "die Roh-Tokens werden nicht in der Datenbank gespeichert",
+          zh: "数据库中不保存原始会话令牌",
+          ar: "ولا تُخزَّن رموز الجلسات الأصلية في قاعدة البيانات"
+        };
+        expect(securityDisclosure, `Session-token handling must be disclosed in ${language}`)
+          .toContain(securityMarkers[language]);
+
         await expect(lists, "The policy must use the same three semantic lists in every language").toHaveCount(3);
         const expectedItems = [7, 5, 9];
         for (let index = 0; index < expectedItems.length; index++) {
