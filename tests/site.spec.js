@@ -83,6 +83,7 @@ for (const pageInfo of pages) {
 
       const siteNavigation = page.locator(".psz-site-footer");
       await expect(siteNavigation, "Shared site navigation must be present").toHaveCount(1);
+      await expect(page.locator("nav.psz-site-footer"), "Shared cross-page links must use a semantic navigation landmark").toHaveCount(1);
       const navigationLinks = siteNavigation.locator("a");
       await expect(navigationLinks, "Each page must expose the same three cross-page links").toHaveCount(3);
       const actualNavigationLabels = await navigationLinks.evaluateAll(nodes =>
