@@ -87,6 +87,37 @@ for (const pageInfo of pages) {
           const placeholder = await page.locator(`#${fieldId}`).getAttribute("placeholder");
           expect((placeholder || "").trim().length, `Localized placeholder ${fieldId} in ${language}`).toBeGreaterThan(0);
         }
+
+        const mailPreview = await page.evaluate(language => {
+          const translations = window.PSZDeletionI18n;
+          const localized = translations.T[language];
+          return {
+            prepared: translations.buildMail(
+              language,
+              localized.p[0],
+              "TestPlayer",
+              "PSZ-123",
+              localized.r[0]
+            ),
+            labels: localized.mail
+          };
+        }, language);
+        expect(mailPreview.prepared.subject).toContain(mailPreview.labels ? (await page.evaluate(
+          language => window.PSZDeletionI18n.T[language].s[0], language
+        )) : "");
+        expect(mailPreview.prepared.body).toContain("PSZ-123");
+        for (const label of [
+          mailPreview.labels.game,
+          mailPreview.labels.platform,
+          mailPreview.labels.nickname,
+          mailPreview.labels.account,
+          mailPreview.labels.reason,
+          mailPreview.labels.request,
+          mailPreview.labels.followup,
+          mailPreview.labels.safety
+        ]) {
+          expect(mailPreview.prepared.body).toContain(label);
+        }
         await expect(page.locator("#fp option"), "Platform choices must be populated").toHaveCount(3);
         expect(await page.locator("#fr option").count(), "Deletion reasons must be populated").toBeGreaterThan(1);
         for (const linkId of ["#privacy-link", "#terms-link"]) {
