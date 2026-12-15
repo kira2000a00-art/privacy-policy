@@ -95,6 +95,25 @@ for (const pageInfo of pages) {
         expect(looseText, `Privacy Policy ${language} must not contain stray text outside semantic elements`).toEqual([]);
       }
 
+      if (pageInfo.name === "Terms of Service") {
+        await expect(activeContent.locator("h2"), "All six translations must contain the same 17 Terms sections").toHaveCount(17);
+        const headingNumbers = await activeContent.locator("h2").evaluateAll(nodes =>
+          nodes.map(node => Number((node.textContent || "").trim().match(/^(\\d+)\\./)?.[1] || 0))
+        );
+        expect(headingNumbers, `Terms section numbering must be in order in ${language}`).toEqual(
+          Array.from({ length: 17 }, (_, index) => index + 1)
+        );
+        const lists = activeContent.locator("ul");
+        await expect(lists, `Terms must contain one matching prohibited-activity list in ${language}`).toHaveCount(1);
+        await expect(lists.first().locator("li")).toHaveCount(7);
+        const looseText = await activeContent.evaluate(element =>
+          Array.from(element.childNodes)
+            .filter(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0)
+            .map(node => node.textContent.trim())
+        );
+        expect(looseText, `Terms ${language} must not contain stray text outside semantic elements`).toEqual([]);
+      }
+
       if (pageInfo.name === "Account Deletion") {
         for (let index = 0; index < 18; index++) {
           const textNode = page.locator(`#t${index}`);
