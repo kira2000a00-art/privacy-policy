@@ -251,6 +251,16 @@ test("Cross-page navigation targets and support email are valid", async ({ page,
     "https://kira2000a00-art.github.io/privacy-policy/terms-of-service.html",
     "https://kira2000a00-art.github.io/delete-account/"
   ];
+  const unpublishedDraftUrls = [
+    "https://kira2000a00-art.github.io/privacy-policy/eula.html",
+    "https://kira2000a00-art.github.io/privacy-policy/game-rules.html",
+    "https://kira2000a00-art.github.io/privacy-policy/_drafts/eula.html",
+    "https://kira2000a00-art.github.io/privacy-policy/_drafts/game-rules.html"
+  ];
+  for (const url of unpublishedDraftUrls) {
+    const response = await request.get(url);
+    expect(response.status(), `Unpublished legal draft must not be served: ${url}`).toBe(404);
+  }
 
   for (const url of expectedPages) {
     const response = await page.goto(url, { waitUntil: "domcontentloaded" });
