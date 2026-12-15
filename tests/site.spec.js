@@ -69,6 +69,22 @@ for (const pageInfo of pages) {
       const visibleText = (await activeContent.innerText()).trim();
       expect(visibleText.length, `The ${language} content panel must contain text`).toBeGreaterThan(80);
 
+      if (pageInfo.name === "Terms of Service") {
+        await expect(activeContent.locator("h2"), "All six translations must contain the same 17 terms sections").toHaveCount(17);
+        const headingNumbers = await activeContent.locator("h2").evaluateAll(nodes =>
+          nodes.map(node => Number((node.textContent || "").trim().match(/^(\\d+)\\./)?.[1] || 0))
+        );
+        expect(headingNumbers, `Terms section numbering must be in order in ${language}`).toEqual(
+          Array.from({ length: 17 }, (_, index) => index + 1)
+        );
+        await expect(activeContent.locator("ul li"), "The terms list must have seven items in every language").toHaveCount(7);
+      }
+
+      if (pageInfo.name === "Support") {
+        await expect(activeContent.locator("h2"), "Support content headings must match across languages").toHaveCount(4);
+        await expect(activeContent.locator("ul li"), "Support report checklist must have five items in every language").toHaveCount(5);
+      }
+
       if (pageInfo.name === "Privacy Policy") {
         await expect(activeContent.locator("h2"), "All six translations must contain the same 13 policy sections").toHaveCount(13);
         const headingNumbers = await activeContent.locator("h2").evaluateAll(nodes =>
