@@ -125,7 +125,18 @@ for (const pageInfo of pages) {
         expect(headingNumbers, `Privacy Policy section numbering must be in order in ${language}`).toEqual(
           Array.from({ length: 13 }, (_, index) => index + 1)
         );
-        const lists = activeContent.locator("ul");
+        const lists = activeContent.locator("ul");        const moderationDisclosure = await activeContent.innerText();
+        const moderationMarkers = {
+          en: "not automatically shared with the game operator",
+          ru: "автоматически не передаются оператору игры",
+          uk: "автоматично не передаються оператору гри",
+          de: "nicht automatisch an den Spielbetreiber weitergegeben",
+          zh: "不会自动共享给游戏运营方",
+          ar: "ولا تُشارك هذه السجلات تلقائياً مع مشغل اللعبة"
+        };
+        expect(moderationDisclosure, `Community-server moderation responsibility must be clear in ${language}`)
+          .toContain(moderationMarkers[language]);
+
         await expect(lists, "The policy must use the same three semantic lists in every language").toHaveCount(3);
         const securityDisclosure = (await lists.nth(0).locator("li").nth(5).textContent() || "").trim();
         const securityMarkers = {
