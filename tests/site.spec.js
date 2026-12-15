@@ -224,6 +224,19 @@ for (const pageInfo of pages) {
         expect(deletionNotice, `Deletion notice must explain manual handling and session/data effects in ${language}`)
           .toContain(deletionNoticeMarkers[language]);
 
+        const deletionBoundaryMarkers = {
+          en: "does not automatically delete server-specific records independently held by community server operators",
+          ru: "не приводит автоматически к удалению серверных записей, которые независимо хранят операторы community-серверов",
+          uk: "не призводить автоматично до видалення серверних записів, які незалежно зберігають оператори community-серверів",
+          de: "löscht auch nicht automatisch serverbezogene Datensätze, die Betreiber von Community-Servern unabhängig aufbewahren",
+          zh: "不会自动删除社区服务器运营者独立保存的服务器记录",
+          ar: "لا يحذف تلقائياً السجلات الخاصة بالخادم التي يحتفظ بها مشغّلو خوادم المجتمع بشكل مستقل"
+        };
+        await expect(
+          page.locator("#t16"),
+          `Account deletion must explain independent community-server data limits in ${language}`
+        ).toContainText(deletionBoundaryMarkers[language]);
+
         for (const fieldId of ["fn", "fi"]) {
           const placeholder = await page.locator(`#${fieldId}`).getAttribute("placeholder");
           expect((placeholder || "").trim().length, `Localized placeholder ${fieldId} in ${language}`).toBeGreaterThan(0);
