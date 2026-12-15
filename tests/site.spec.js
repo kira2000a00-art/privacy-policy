@@ -99,12 +99,11 @@ for (const pageInfo of pages) {
               "PSZ-123",
               localized.r[0]
             ),
-            labels: localized.mail
+            labels: localized.mail,
+            title: localized.s[0]
           };
         }, language);
-        expect(mailPreview.prepared.subject).toContain(mailPreview.labels ? (await page.evaluate(
-          language => window.PSZDeletionI18n.T[language].s[0], language
-        )) : "");
+        expect(mailPreview.prepared.subject).toContain(mailPreview.title);
         expect(mailPreview.prepared.body).toContain("PSZ-123");
         for (const label of [
           mailPreview.labels.game,
