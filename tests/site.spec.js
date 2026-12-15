@@ -27,6 +27,28 @@ const pages = [
   }
 ];
 const languages = ["en", "ru", "uk", "de", "zh", "ar"];
+const navigationLabels = {
+  en: ["Support", "Privacy Policy", "Terms of Service", "Account Deletion"],
+  ru: ["Поддержка", "Политика конфиденциальности", "Пользовательское соглашение", "Удаление аккаунта"],
+  uk: ["Підтримка", "Політика конфіденційності", "Умови користування", "Видалення акаунта"],
+  de: ["Support", "Datenschutzerklärung", "Nutzungsbedingungen", "Kontolöschung"],
+  zh: ["支持", "隐私政策", "服务条款", "删除账户"],
+  ar: ["الدعم", "سياسة الخصوصية", "شروط الخدمة", "حذف الحساب"]
+};
+const navigationIndexes = {
+  "Privacy Policy": [0, 2, 3],
+  "Support": [1, 2, 3],
+  "Terms of Service": [0, 1, 3],
+  "Account Deletion": [0, 1, 2]
+};
+const navigationAriaLabels = {
+  en: "Site navigation",
+  ru: "Навигация по сайту",
+  uk: "Навігація сайтом",
+  de: "Seitennavigation",
+  zh: "网站导航",
+  ar: "التنقل في الموقع"
+};
 
 for (const pageInfo of pages) {
   test(`${pageInfo.name}: localized content, direction and responsive layout`, async ({ page }, testInfo) => {
@@ -58,6 +80,23 @@ for (const pageInfo of pages) {
 
       const selectorCount = await page.locator("select.psz-language-select").count();
       expect(selectorCount, "Language selector must not be duplicated after switching").toBe(1);
+
+      const siteNavigation = page.locator(".psz-site-footer");
+      await expect(siteNavigation, "Shared site navigation must be present").toHaveCount(1);
+      const navigationLinks = siteNavigation.locator("a");
+      await expect(navigationLinks, "Each page must expose the same three cross-page links").toHaveCount(3);
+      const actualNavigationLabels = await navigationLinks.evaluateAll(nodes =>
+        nodes.map(node => node.innerText.trim())
+      );
+      expect(
+        actualNavigationLabels,
+        `Footer navigation labels must be localized and ordered correctly in ${language}`
+      ).toEqual(navigationIndexes[pageInfo.name].map(index => navigationLabels[language][index]));
+      const navigationAriaLabel = await siteNavigation.getAttribute("aria-label");
+      if (navigationAriaLabel) {
+        expect(navigationAriaLabel, `Navigation accessibility label in ${language}`)
+          .toBe(navigationAriaLabels[language]);
+      }
 
       const heading = page.locator(pageInfo.heading(language));
       await expect(heading, `Localized page heading must be visible for ${language}`).toBeVisible();
