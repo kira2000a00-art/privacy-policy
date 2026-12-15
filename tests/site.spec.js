@@ -257,6 +257,9 @@ test("Cross-page navigation targets and support email are valid", async ({ page,
     expect(response, `Expected a response from ${url}`).not.toBeNull();
     expect(response.status(), `Expected HTTP 200 from ${url}`).toBe(200);
 
+    const unpublishedLegalLinks = await page.locator('a[href*="/eula.html"], a[href*="/game-rules.html"]').count();
+    expect(unpublishedLegalLinks, "Navigation must not expose unpublished EULA or Game Rules pages").toBe(0);
+
     const navigationTargets = await page.locator('a[href^="' + internalBase + '"]')
       .evaluateAll(nodes => [...new Set(nodes.map(node => node.href))]);
 
