@@ -71,11 +71,15 @@ for (const pageInfo of pages) {
 
       if (pageInfo.name === "Support") {
         await expect(activeContent.locator("h2"), "Support content headings must match across languages").toHaveCount(4);
+        await expect(activeContent.locator("p"), "Support paragraph structure must match across languages").toHaveCount(3);
         await expect(activeContent.locator("ul li"), "Support report checklist must have five items in every language").toHaveCount(5);
+        await expect(activeContent.locator("a"), "Support contact and policy links must be present").toHaveCount(3);
       }
 
       if (pageInfo.name === "Privacy Policy") {
         await expect(activeContent.locator("h2"), "All six translations must contain the same 13 policy sections").toHaveCount(13);
+        await expect(activeContent.locator("p"), "Privacy Policy paragraph structure must match across languages").toHaveCount(38);
+        await expect(activeContent.locator("a"), "Privacy Policy reference links must be present").toHaveCount(4);
         const headingNumbers = await activeContent.locator("h2").evaluateAll(nodes =>
           nodes.map(node => Number((node.textContent || "").trim().match(/^(\d+)\./)?.[1] || 0))
         );
@@ -102,6 +106,8 @@ for (const pageInfo of pages) {
 
       if (pageInfo.name === "Terms of Service") {
         await expect(activeContent.locator("h2"), "All six translations must contain the same 17 Terms sections").toHaveCount(17);
+        await expect(activeContent.locator("p"), "Terms paragraph structure must match across languages").toHaveCount(23);
+        await expect(activeContent.locator("a"), "Terms reference links must be present").toHaveCount(4);
         const headingNumbers = await activeContent.locator("h2").evaluateAll(nodes =>
           nodes.map(node => Number((node.textContent || "").trim().match(/^(\d+)\./)?.[1] || 0))
         );
