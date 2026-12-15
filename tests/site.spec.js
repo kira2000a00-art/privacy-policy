@@ -100,16 +100,6 @@ for (const pageInfo of pages) {
         expect(securityDisclosure, `Session-token handling must be disclosed in ${language}`)
           .toContain(securityMarkers[language]);
         const challengeMarkers = {
-          en: "nonce values, hashed challenge tokens, session-binding hashes",
-          ru: "значения nonce, хеши challenge-токенов, хеши привязки к сессии",
-          uk: "значення nonce, хеші challenge-токенів, хеші прив’язки до сесії",
-          de: "Nonce-Werten, Hashwerten von Challenge-Tokens, Sitzungsbindungs-Hashes",
-          zh: "nonce 值、挑战令牌哈希值、会话绑定哈希值",
-          ar: "قيم nonce وقيم التجزئة لرموز التحدي وقيم التجزئة لربط الجلسة"
-        };
-        expect(securityDisclosure, `Transient challenge data must be disclosed in ${language}`)
-          .toContain(challengeMarkers[language]);
-        const challengeMarkers = {
           en: "nonce values, hashed challenge tokens, session-binding hashes and expiry/consumption metadata",
           ru: "значения nonce, хеши challenge-токенов, хеши привязки к сессии и метаданные об истечении срока действия и использовании",
           uk: "значення nonce, хеші challenge-токенів, хеші прив’язки до сесії та метадані про завершення строку дії й використання",
