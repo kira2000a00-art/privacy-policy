@@ -6,11 +6,11 @@
   ru:["Поддержка","Политика конфиденциальности","Пользовательское соглашение","Удаление аккаунта","Plague-Strike Zombie · Предрелизный проект пользовательского соглашения"],
   uk:["Підтримка","Політика конфіденційності","Умови користування","Видалення акаунта","Plague-Strike Zombie · Передрелізний проєкт умов користування"],
   de:["Support","Datenschutzerklärung","Nutzungsbedingungen","Kontolöschung","Plague-Strike Zombie · Vorläufiger Entwurf der Nutzungsbedingungen"],
-  zh:["客户支持","隐私政策","服务条款","账号删除","Plague-Strike Zombie · 服务条款预发布草案"],
+  zh:["支持","隐私政策","服务条款","删除账户","Plague-Strike Zombie · 服务条款预发布草案"],
   ar:["الدعم","سياسة الخصوصية","شروط الخدمة","حذف الحساب","Plague-Strike Zombie · مسودة شروط الخدمة قبل الإطلاق"]
  };
  const languageNames={en:"Choose language",ru:"Выбрать язык",uk:"Вибрати мову",de:"Sprache auswählen",zh:"选择语言",ar:"اختر اللغة"};
- const footerNames={en:"Site links",ru:"Ссылки сайта",uk:"Посилання сайту",de:"Seitenlinks",zh:"网站链接",ar:"روابط الموقع"};
+ const footerNames={en:"Site navigation",ru:"Навигация по сайту",uk:"Навігація сайтом",de:"Seitennavigation",zh:"网站导航",ar:"التنقل في الموقع"};
  function update(){
   const selector=document.querySelector("#language,#ls");
   let lang=selector&&selector.value?selector.value:(document.documentElement.lang||"en").toLowerCase();
