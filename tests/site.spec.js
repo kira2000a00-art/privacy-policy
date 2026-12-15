@@ -80,6 +80,13 @@ for (const pageInfo of pages) {
             `Privacy Policy list ${index + 1} must have matching content structure in ${language}`
           ).toHaveCount(expectedItems[index]);
         }
+
+        const looseText = await activeContent.evaluate(element =>
+          Array.from(element.childNodes)
+            .filter(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0)
+            .map(node => node.textContent.trim())
+        );
+        expect(looseText, `Privacy Policy ${language} must not contain stray text outside semantic elements`).toEqual([]);
       }
 
       if (pageInfo.name === "Account Deletion") {
