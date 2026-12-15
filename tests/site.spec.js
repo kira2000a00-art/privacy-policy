@@ -148,6 +148,19 @@ for (const pageInfo of pages) {
         };
         expect(securityDisclosure, `Authentication challenge data must be disclosed in ${language}`)
           .toContain(challengeMarkers[language]);
+
+        const serverOperatorMarkers = {
+          en: "A request to delete a PSZ account does not automatically erase copies held by an independent server operator",
+          ru: "Запрос на удаление аккаунта PSZ автоматически не удаляет копии таких данных",
+          uk: "Запит на видалення акаунта PSZ автоматично не видаляє копії таких даних",
+          de: "Ein Antrag auf Löschung eines PSZ-Kontos löscht Kopien, die ein unabhängiger Serverbetreiber aufbewahrt, nicht automatisch",
+          zh: "删除 PSZ 账号的请求不会自动删除独立服务器运营者持有的副本",
+          ar: "ولا يؤدي طلب حذف حساب PSZ تلقائياً إلى حذف النسخ التي يحتفظ بها مشغّل خادم مستقل"
+        };
+        await expect(
+          activeContent.locator("p").filter({ hasText: serverOperatorMarkers[language] }),
+          `Independent server data and deletion boundaries must be disclosed in ${language}`
+        ).toHaveCount(1);
         const expectedItems = [7, 5, 9];
         for (let index = 0; index < expectedItems.length; index++) {
           await expect(
